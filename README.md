@@ -10,7 +10,7 @@ public_html/      webroot: index.php, api/, admin/ (CMS), assets/, media/, uploa
 includes/         buiten de webroot: config.php, db.php, auth.php, functies.php, layout.php
 database/         schema.sql, gebruikers.sql, seed.sql (inhoud HUA)
 tools/            maak_beheerder.php, backup.sh
-tests/            node tests/sync.test.mjs
+tests/            node tests/sync.test.mjs  en  php tests/validatie.test.php
 docs/             technisch ontwerp, plan van aanpak, bronmateriaal en huisstijl van HUA
 ```
 
