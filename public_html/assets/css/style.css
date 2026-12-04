@@ -370,9 +370,13 @@ h1, h2, h3 { font-weight: 500; }
   body { touch-action: pan-x pan-y; }
 }
 
-/* ---- Tablet staand: video boven, kaart en paneel eronder naast elkaar ---- */
 @media (max-width: 1024px) {
   :root { --tekst: 20px; --titel: 30px; }
+}
+
+/* ---- Tablet staand of laag scherm: video boven, kaart en paneel eronder naast elkaar.
+        Een iPad liggend (1024×768) houdt de indeling van het digibord, zodat de kaart in beeld blijft. ---- */
+@media (max-width: 1024px) and (orientation: portrait), (max-height: 600px) {
   html, body { height: auto; }
   .scherm {
     grid-template-columns: 1fr 1fr;
