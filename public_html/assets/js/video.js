@@ -15,6 +15,14 @@ export function initVideo(video, punten, naar) {
     speelLabel.textContent = video.paused ? 'Afspelen' : 'Pauze';
   };
   video.addEventListener('play', knopStaat);
+  // Film laadt niet (bestand weg, geen netwerk): zeg het, de kaart en de verhalen blijven werken.
+  video.addEventListener('error', () => {
+    const melding = document.createElement('p');
+    melding.className = 'video-fout';
+    melding.setAttribute('role', 'alert');
+    melding.textContent = 'De film kan nu niet worden afgespeeld. De kaart en de verhalen werken wel: tik op een nummer.';
+    video.parentElement.append(melding);
+  });
   video.addEventListener('pause', knopStaat);
 
   $('volgend').addEventListener('click', () => {

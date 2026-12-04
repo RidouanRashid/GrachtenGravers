@@ -50,7 +50,7 @@ try {
 <main class="scherm">
   <section class="film" aria-label="Film uit 1929">
     <div class="video-vlak">
-      <video id="video" src="<?= e($inst['video_url'] ?? '') ?>" data-duur="<?= e($inst['video_duur'] ?? '') ?>"
+      <video id="video" aria-label="Film uit 1929: een boottocht over de Oudegracht" src="<?= e($inst['video_url'] ?? '') ?>" data-duur="<?= e($inst['video_duur'] ?? '') ?>"
              poster="<?= e($startbeeld) ?>" preload="auto" playsinline></video>
     </div>
     <div class="bediening">

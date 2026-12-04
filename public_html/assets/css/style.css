@@ -124,7 +124,8 @@ h1, h2, h3 { font-weight: 500; }
 .kaart { grid-area: kaart; min-height: 260px; background: var(--wit); }
 .paneel { grid-area: paneel; overflow-y: auto; overscroll-behavior: contain; background: var(--wit); }
 
-.video-vlak { flex: 1; min-height: 0; background: #000; }
+.video-vlak { position: relative; flex: 1; min-height: 0; background: #000; }
+.video-fout { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 32px; background: rgb(0 0 0 / .8); color: var(--wit); text-align: center; }
 .video-vlak video { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 .bediening { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: var(--ruimte); }

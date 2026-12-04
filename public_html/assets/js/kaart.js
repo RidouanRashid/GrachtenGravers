@@ -36,6 +36,7 @@ export function initKaart(el, route, punten, opTik) {
     icon: L.divIcon({ className: 'boot', html: BOOT, iconSize: [52, 52] }),
     interactive: false, keyboard: false, zIndexOffset: 1000,
   }).addTo(map);
+  boot.getElement()?.setAttribute('aria-hidden', 'true'); // decoratief: de positie staat ook in het paneel
 
   // De kaart volgt de boot, behalve kort nadat iemand de kaart zelf versleept.
   let volgVanaf = 0;
