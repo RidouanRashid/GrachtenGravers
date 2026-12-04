@@ -1,6 +1,6 @@
 # Verbeterplan op basis van de beoordelingsrubric
 
-Analyse van *Ontmoet de Oudegracht* tegen `Beoordeling_UA_rubrics.xlsx` (4 december 2026).
+Analyse van *Ontmoet de Oudegracht* tegen `Beoordeling_UA_rubrics.xlsx` (4 december 2026). De inschatting "nu" is de stand vóór de verbeteringen hieronder.
 Per onderdeel: wat de rubric vraagt voor een 4 (excellent), waar we staan, en wat er beter kan.
 
 | Onderdeel | Weging | Inschatting nu | Belangrijkste gat |
@@ -59,15 +59,21 @@ Rubric 4: *sterke presentatie en demovideo, product en CMS goed getoond, keuzes 
 
 ## Uitvoering
 
-Volgorde op impact (weging × gat):
+Volgorde op impact (weging × gat). Elke stap is apart getest en gecommit.
 
-1. Intro-popup "Zo werkt het"
-2. iPad liggend: video en kaart naast elkaar
-3. Zoom: knijpen op de kaart, inzoomen op foto's in de lichtbak
-4. Toegankelijkheid: `aria-hidden`, labels, `inert` achter popups
-5. Foutmelding als de film niet laadt
-6. CMS: eigen wachtwoord wijzigen, "Speel vanaf hier", uitleg per pagina
-7. PHP-test voor de validatie
-8. Testrapport, logboek en demo-draaiboek
+| # | Stap | Status | Commit |
+|---|---|---|---|
+| 1 | Intro-popup "Zo werkt het" | ✔ | `7781ddb` |
+| 2 | iPad liggend: video en kaart naast elkaar | ✔ | `4f07122` |
+| 3 | Zoom: knijpen op de kaart, inzoomen op foto's | ✔ | `7751c51` |
+| 4 | Toegankelijkheid: `aria-hidden`, labels, `inert` achter lagen | ✔ | `7781ddb`, `b32c1ca` |
+| 5 | Foutmelding als de film niet laadt | ✔ | `b32c1ca` |
+| 6 | CMS: eigen wachtwoord, "Speel vanaf hier", uitleg per pagina | ✔ | `1532ce7` |
+| 7 | PHP-test voor de validatie | ✔ | `ff318b3` |
+| 8 | Testrapport, logboek en demo-draaiboek | ✔ | zie `docs/` |
 
-Elke stap wordt apart getest en gecommit.
+## Wat nog bij jullie ligt
+
+- Demovideo opnemen volgens `docs/demo-draaiboek.md` en de presentatie maken.
+- Testen op het echte digibord (T16, touch met meerdere vingers), in Safari op iPad, en de gebruikerstest met een familie.
+- De film in hogere resolutie en de controle van de teksten en de Kalisbrug door HUA.
