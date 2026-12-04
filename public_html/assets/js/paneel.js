@@ -32,8 +32,70 @@ export function initPaneel(el, opBron) {
       : `<img src="${esc(b.bestand)}" alt="${esc(b.titel)}">`;
     lbTekst.innerHTML = `<strong>${esc(b.titel)}${b.jaar ? ` (${esc(b.jaar)})` : ''}</strong>
       ${b.bijschrift ? `<span>${esc(b.bijschrift)}</span>` : ''}
-      <small>${bronnen.length > 1 ? `${huidig + 1} van ${bronnen.length} · ` : ''}Het Utrechts Archief${b.archiefnummer ? ` · archiefnummer ${esc(b.archiefnummer)}` : ''}</small>`;
+      <small>${bronnen.length > 1 ? `${huidig + 1} van ${bronnen.length} · ` : ''}Het Utrechts Archief${b.archiefnummer ? ` · archiefnummer ${esc(b.archiefnummer)}` : ''}${isPdf(b) ? '' : ' · tik op de foto om in te zoomen'}</small>`;
+    zetZoom(1);
   }
+
+  // Zoom in de lichtbak: tik = 2× op die plek (of terug), slepen = verschuiven, knijpen/scrollwiel/+ − = zoomen.
+  const zoom = { s: 1, x: 0, y: 0 };
+  const foto = () => lbMedia.querySelector('img');
+  function zetZoom(s, x = zoom.x, y = zoom.y) {
+    zoom.s = Math.min(4, Math.max(1, s));
+    if (zoom.s === 1) { x = 0; y = 0; }
+    zoom.x = x;
+    zoom.y = y;
+    const img = foto();
+    if (img) img.style.transform = `translate(${x}px, ${y}px) scale(${zoom.s})`;
+    lb.classList.toggle('ingezoomd', zoom.s > 1);
+  }
+  const vingers = new Map();
+  let knijp = null;
+  let sleep = null;
+  let bewogen = false;
+  const afstand = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  lbMedia.addEventListener('pointerdown', (e) => {
+    if (!foto()) return;
+    e.stopPropagation(); // geen veeg- of achtergrondtik van de lichtbak zelf
+    try { lbMedia.setPointerCapture(e.pointerId); } catch { /* pointer al weg */ }
+    vingers.set(e.pointerId, e);
+    if (vingers.size === 2) knijp = { d: afstand([...vingers.values()]), s: zoom.s };
+    else { sleep = { px: e.clientX, py: e.clientY, x: zoom.x, y: zoom.y }; bewogen = false; }
+  });
+  lbMedia.addEventListener('pointermove', (e) => {
+    if (!vingers.has(e.pointerId)) return;
+    vingers.set(e.pointerId, e);
+    if (knijp && vingers.size === 2) {
+      bewogen = true;
+      zetZoom(knijp.s * afstand([...vingers.values()]) / knijp.d);
+    } else if (sleep) {
+      const dx = e.clientX - sleep.px;
+      const dy = e.clientY - sleep.py;
+      if (Math.hypot(dx, dy) > 8) bewogen = true;
+      if (zoom.s > 1) zetZoom(zoom.s, sleep.x + dx, sleep.y + dy);
+    }
+  });
+  lbMedia.addEventListener('pointerup', (e) => {
+    if (!vingers.has(e.pointerId)) return;
+    e.stopPropagation();
+    vingers.delete(e.pointerId);
+    if (vingers.size < 2) knijp = null;
+    if (vingers.size || !sleep) return;
+    const dx = e.clientX - sleep.px;
+    if (!bewogen) {
+      const r = foto().getBoundingClientRect();
+      if (zoom.s > 1) zetZoom(1);
+      else zetZoom(2, -(e.clientX - (r.left + r.width / 2)), -(e.clientY - (r.top + r.height / 2)));
+    } else if (zoom.s === 1 && Math.abs(dx) > 60 && bronnen.length > 1) {
+      toonBron(huidig + (dx < 0 ? 1 : -1)); // vegen naar de volgende foto, alleen als je niet bent ingezoomd
+    }
+    sleep = null;
+  });
+  lbMedia.addEventListener('pointercancel', (e) => { vingers.delete(e.pointerId); knijp = null; sleep = null; });
+  lbMedia.addEventListener('wheel', (e) => {
+    if (!foto()) return;
+    e.preventDefault();
+    zetZoom(zoom.s * (e.deltaY < 0 ? 1.2 : 1 / 1.2));
+  }, { passive: false });
 
   function openBron(i, knop) {
     opBron();
@@ -62,6 +124,8 @@ export function initPaneel(el, opBron) {
     if (e.key === 'Escape') sluitBron();
     if (e.key === 'ArrowLeft' && bronnen.length > 1) toonBron(huidig - 1);
     if (e.key === 'ArrowRight' && bronnen.length > 1) toonBron(huidig + 1);
+    if (e.key === '+' || e.key === '=') zetZoom(zoom.s * 1.5);
+    if (e.key === '-') zetZoom(zoom.s / 1.5);
   });
   // Vegen: meer dan 60 px opzij is bladeren, geen tik op de achtergrond.
   let startX = null;

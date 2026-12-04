@@ -4,9 +4,10 @@ const BOOT = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24
 
 export function initKaart(el, route, punten, opTik) {
   const L = window.L;
-  // Alleen tikken en slepen: geen knijpen, dubbeltik of scrollwiel. Zoomen met de knoppen.
+  // Zoomen met de knoppen of door te knijpen (rond het midden, zodat de kaart de boot blijft volgen).
+  // Geen dubbeltik of scrollwiel: op het digibord leidt dat tot per-ongeluk-zoomen.
   const map = L.map(el, {
-    zoomControl: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false,
+    zoomControl: false, touchZoom: 'center', bounceAtZoomLimits: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false,
   });
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Inzoomen', zoomOutTitle: 'Uitzoomen' }).addTo(map);
   map.attributionControl.setPrefix(false); // geen links: in kioskmodus kun je niet terug naar de site
