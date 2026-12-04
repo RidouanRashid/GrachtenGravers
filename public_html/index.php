@@ -50,9 +50,10 @@ try {
 <main class="scherm">
   <section class="film" aria-label="Film uit 1929">
     <div class="video-vlak">
-      <video id="video" aria-label="Film uit 1929: een boottocht over de Oudegracht" src="<?= e($inst['video_url'] ?? '') ?>" data-duur="<?= e($inst['video_duur'] ?? '') ?>"
+      <video id="video" aria-label="Film uit 1929: een boottocht over de Oudegracht" aria-describedby="film-beschrijving" src="<?= e($inst['video_url'] ?? '') ?>" data-duur="<?= e($inst['video_duur'] ?? '') ?>"
              poster="<?= e($startbeeld) ?>" preload="auto" playsinline></video>
     </div>
+    <p class="sr" id="film-beschrijving">Zwart-witfilm zonder geluid uit 1929. Een boot vaart over de Oudegracht van de Hamburgerbrug naar het stadhuis. Een tekstversie staat op de pagina Toegankelijkheid.</p>
     <div class="bediening">
       <button class="knop knop-licht knop-terug" id="vorig" type="button"><svg class="ico"><use href="#i-vorig"/></svg><span>Vorig punt</span></button>
       <button class="knop knop-speel" id="speel" type="button"><svg class="ico ico-play"><use href="#i-play"/></svg><svg class="ico ico-pauze"><use href="#i-pauze"/></svg><span>Afspelen</span></button>
@@ -84,6 +85,7 @@ try {
     <p>Vaar mee door de Oudegracht van 1929. Wat zie je onderweg?</p>
     <button class="knop knop-verder" id="start-knop" type="button"><span>Tik om te varen</span><svg class="ico"><use href="#i-volgend"/></svg></button>
   </div>
+  <p class="start-links"><a href="toegankelijkheid.php">Toegankelijkheid</a> · <a href="toegankelijkheid.php#film">Tekstversie van de film</a></p>
 </div>
 
 <div class="popup" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titel" hidden>
@@ -95,6 +97,7 @@ try {
         <li><span><strong>Volg de boot op de kaart.</strong> Tik op een nummer op de kaart of de tijdlijn om erheen te varen.</span></li>
         <li><span><strong>Ontdek elke plek.</strong> Bij elk punt opent een kaartje met het verhaal en foto's uit het archief.</span></li>
       </ol>
+      <p class="intro-tekstversie">Liever lezen? Bekijk de <a href="toegankelijkheid.php#film">tekstversie van de film</a>.</p>
       <button class="knop knop-verder" id="intro-knop" type="button"><span>Start de tocht</span><svg class="ico"><use href="#i-volgend"/></svg></button>
     </div>
   </div>
