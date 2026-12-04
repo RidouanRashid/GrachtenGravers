@@ -49,6 +49,7 @@ h2 { font-size: 22px; margin: 0 0 12px; }
 .melding { padding: 12px 16px; background: #fff; border-left: 6px solid var(--groen); }
 .fout-blok { padding: 12px 16px; background: #fff; border-left: 6px solid var(--rood); color: var(--rood); font-weight: 500; }
 .fout { display: block; color: var(--rood); font-weight: 500; font-size: 14px; }
+.intro-tekst { max-width: 760px; margin: -8px 0 24px; font-size: 17px; }
 .uitleg, .huidig { color: var(--zacht); font-size: 14px; margin: 4px 0 12px; }
 
 .formulier { display: flex; flex-direction: column; gap: 16px; background: #fff; padding: 24px; margin-bottom: 32px; }

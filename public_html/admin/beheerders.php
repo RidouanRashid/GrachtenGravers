@@ -7,19 +7,39 @@ $beheerder = vereis_login();
 controleer_csrf();
 $pdo = db('cms');
 $fouten = [];
+$actie = $_SERVER['REQUEST_METHOD'] === 'POST' ? (string) ($_POST['actie'] ?? 'nieuw') : '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['verwijder'])) {
-        $id = (int) $_POST['verwijder'];
-        if ($id === $beheerder['id']) {
-            melding('Je kunt je eigen account niet verwijderen.');
-        } else {
-            $pdo->prepare('DELETE FROM beheerders WHERE id = ?')->execute([$id]);
-            melding('De beheerder is verwijderd.');
-        }
+if (isset($_POST['verwijder'])) {
+    $id = (int) $_POST['verwijder'];
+    if ($id === $beheerder['id']) {
+        melding('Je kunt je eigen account niet verwijderen.');
+    } else {
+        $pdo->prepare('DELETE FROM beheerders WHERE id = ?')->execute([$id]);
+        melding('De beheerder is verwijderd.');
+    }
+    ga_naar('beheerders.php');
+}
+
+if ($actie === 'wachtwoord') {
+    // Eigen wachtwoord wijzigen: eerst het huidige wachtwoord controleren.
+    $st = $pdo->prepare('SELECT wachtwoord_hash FROM beheerders WHERE id = ?');
+    $st->execute([$beheerder['id']]);
+    $nieuw = (string) ($_POST['nieuw'] ?? '');
+    if (!password_verify((string) ($_POST['huidig'] ?? ''), (string) $st->fetchColumn())) {
+        $fouten['huidig'] = 'Je huidige wachtwoord klopt niet.';
+    } elseif (mb_strlen($nieuw) < 12) {
+        $fouten['nieuw'] = 'Het nieuwe wachtwoord moet minimaal 12 tekens hebben.';
+    } elseif ($nieuw !== (string) ($_POST['herhaal_nieuw'] ?? '')) {
+        $fouten['herhaal_nieuw'] = 'De wachtwoorden zijn niet gelijk.';
+    }
+    if (!$fouten) {
+        $pdo->prepare('UPDATE beheerders SET wachtwoord_hash = ? WHERE id = ?')
+            ->execute([password_hash($nieuw, PASSWORD_DEFAULT), $beheerder['id']]);
+        session_regenerate_id(true);
+        melding('Je wachtwoord is gewijzigd.');
         ga_naar('beheerders.php');
     }
-
+} elseif ($actie === 'nieuw') {
     $naam = veld_tekst('naam', 'Naam', 100, $fouten);
     $email = veld_tekst('email', 'E-mailadres', 150, $fouten);
     if (!isset($fouten['email']) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -49,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $lijst = $pdo->query('SELECT id, naam, email, aangemaakt_op, geblokkeerd_tot FROM beheerders ORDER BY naam')->fetchAll();
 admin_kop('Beheerders', $beheerder);
 ?>
+<p class="intro-tekst">Beheerders kunnen inloggen in dit CMS. Een nieuw account maak je hieronder aan; geef het wachtwoord persoonlijk door. Na vijf foute pogingen wordt een account 15 minuten geblokkeerd.</p>
 <table class="tabel">
   <thead><tr><th>Naam</th><th>E-mailadres</th><th>Aangemaakt</th><th>Status</th><th><span class="sr">Acties</span></th></tr></thead>
   <tbody>
@@ -74,12 +95,13 @@ admin_kop('Beheerders', $beheerder);
 <form method="post" class="formulier smal" novalidate style="margin-top: 32px">
   <h2>Nieuwe beheerder</h2>
   <?= csrf_veld() ?>
-  <?php if ($fouten): ?><p class="fout-blok" role="alert">Controleer de velden met een melding.</p><?php endif ?>
+  <input type="hidden" name="actie" value="nieuw">
+  <?php if ($fouten && $actie === 'nieuw'): ?><p class="fout-blok" role="alert">Controleer de velden met een melding.</p><?php endif ?>
   <label>Naam <?= fout($fouten, 'naam') ?>
-    <input name="naam" maxlength="100" value="<?= e($fouten ? ($_POST['naam'] ?? '') : '') ?>" required>
+    <input name="naam" maxlength="100" value="<?= e($actie === 'nieuw' ? ($_POST['naam'] ?? '') : '') ?>" required>
   </label>
   <label>E-mailadres <?= fout($fouten, 'email') ?>
-    <input type="email" name="email" maxlength="150" value="<?= e($fouten ? ($_POST['email'] ?? '') : '') ?>" autocomplete="off" required>
+    <input type="email" name="email" maxlength="150" value="<?= e($actie === 'nieuw' ? ($_POST['email'] ?? '') : '') ?>" autocomplete="off" required>
   </label>
   <label>Wachtwoord, minimaal 12 tekens <?= fout($fouten, 'wachtwoord') ?>
     <input type="password" name="wachtwoord" minlength="12" autocomplete="new-password" required>
@@ -88,5 +110,22 @@ admin_kop('Beheerders', $beheerder);
     <input type="password" name="herhaal" minlength="12" autocomplete="new-password" required>
   </label>
   <button class="knop">Beheerder aanmaken</button>
+</form>
+
+<form method="post" class="formulier smal" novalidate>
+  <h2>Je eigen wachtwoord wijzigen</h2>
+  <?= csrf_veld() ?>
+  <input type="hidden" name="actie" value="wachtwoord">
+  <?php if ($fouten && $actie === 'wachtwoord'): ?><p class="fout-blok" role="alert">Je wachtwoord is niet gewijzigd. Controleer de velden.</p><?php endif ?>
+  <label>Huidig wachtwoord <?= fout($fouten, 'huidig') ?>
+    <input type="password" name="huidig" autocomplete="current-password" required>
+  </label>
+  <label>Nieuw wachtwoord, minimaal 12 tekens <?= fout($fouten, 'nieuw') ?>
+    <input type="password" name="nieuw" minlength="12" autocomplete="new-password" required>
+  </label>
+  <label>Herhaal nieuw wachtwoord <?= fout($fouten, 'herhaal_nieuw') ?>
+    <input type="password" name="herhaal_nieuw" minlength="12" autocomplete="new-password" required>
+  </label>
+  <button class="knop">Wachtwoord wijzigen</button>
 </form>
 <?php admin_voet();

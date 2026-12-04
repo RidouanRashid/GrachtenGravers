@@ -140,6 +140,7 @@ $st->execute([$puntId]);
 $bronnen = $st->fetchAll();
 admin_kop('Bronnen', $beheerder);
 ?>
+<p class="intro-tekst">Bronnen zijn de foto's, kaarten en documenten uit het archief bij een punt. Kies eerst het punt, voeg dan een bestand toe of plak een link naar een beeld uit de beeldbank. De volgorde bepaalt welke foto eerst komt.</p>
 <?php if (!$alle): ?>
   <p>Maak eerst een <a href="punten.php?nieuw=1">punt</a> aan.</p>
 <?php else: ?>

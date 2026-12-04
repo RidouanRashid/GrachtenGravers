@@ -81,10 +81,12 @@ if ($punt !== null) {
         <input id="tijd_start" name="tijd_start" inputmode="decimal" value="<?= e($w['tijd_start'] ?? '') ?>" required>
       </label>
       <button type="button" class="knop knop-licht" data-huidige-tijd="tijd_start">Gebruik huidige tijd</button>
+      <button type="button" class="knop knop-licht" data-speel-vanaf="tijd_start">Speel vanaf hier</button>
       <label>Eindtijd (seconden) <?= fout($fouten, 'tijd_eind') ?>
         <input id="tijd_eind" name="tijd_eind" inputmode="decimal" value="<?= e($w['tijd_eind'] ?? '') ?>" required>
       </label>
       <button type="button" class="knop knop-licht" data-huidige-tijd="tijd_eind">Gebruik huidige tijd</button>
+      <button type="button" class="knop knop-licht" data-speel-vanaf="tijd_eind">Speel vanaf hier</button>
     </div>
   </fieldset>
 
@@ -120,6 +122,7 @@ $punten = $pdo->query(
 )->fetchAll();
 admin_kop('Punten', $beheerder);
 ?>
+<p class="intro-tekst">Een punt is een plek langs de gracht, zoals een brug of een café. Komt de boot in de film bij een punt, dan toont de site de tekst en de foto's van dat punt. Met <strong>Zichtbaar</strong> zet je een punt aan of uit zonder het te verwijderen.</p>
 <p><a class="knop" href="punten.php?nieuw=1">+ Nieuw punt</a></p>
 <table class="tabel">
   <thead><tr><th>#</th><th>Titel</th><th>Start</th><th>Eind</th><th>Zichtbaar</th><th>Bronnen</th><th><span class="sr">Acties</span></th></tr></thead>

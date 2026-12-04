@@ -54,6 +54,7 @@ Zet een ijkpunt bij elke brug en in elke bocht.</p>
           <input id="tijd" name="tijd" inputmode="decimal" value="<?= e($w['tijd'] ?? '') ?>" required>
         </label>
         <button type="button" class="knop knop-licht" data-huidige-tijd="tijd">Gebruik huidige tijd</button>
+        <button type="button" class="knop knop-licht" data-speel-vanaf="tijd">Speel vanaf hier</button>
       </div>
     </div>
     <div>

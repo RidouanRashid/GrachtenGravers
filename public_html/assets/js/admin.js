@@ -3,6 +3,11 @@ document.addEventListener('click', (e) => {
   const video = document.getElementById('cms-video');
   const tijdKnop = e.target.closest('[data-huidige-tijd]');
   if (tijdKnop && video) document.getElementById(tijdKnop.dataset.huidigeTijd).value = video.currentTime.toFixed(2);
+  const speelKnop = e.target.closest('[data-speel-vanaf]');
+  if (speelKnop && video) {
+    const t = Number(String(document.getElementById(speelKnop.dataset.speelVanaf).value).replace(',', '.'));
+    if (Number.isFinite(t)) { video.currentTime = t; video.play().catch(() => {}); }
+  }
   const duurKnop = e.target.closest('[data-video-duur]');
   if (duurKnop && video && Number.isFinite(video.duration)) document.getElementById(duurKnop.dataset.videoDuur).value = video.duration.toFixed(2);
 });

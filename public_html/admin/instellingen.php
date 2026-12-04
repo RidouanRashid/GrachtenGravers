@@ -32,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $w = $fouten ? $_POST : $pdo->query('SELECT sleutel, waarde FROM instellingen')->fetchAll(PDO::FETCH_KEY_PAIR);
 admin_kop('Instellingen', $beheerder);
 ?>
+<p class="intro-tekst">Hier staan de film en de welkomsttekst. Na een nieuwe film: vul de lengte in en loop de tijden van de punten en de route na.</p>
 <?php if ($fouten): ?><p class="fout-blok" role="alert">Controleer de velden met een melding.</p><?php endif ?>
 <form method="post" class="formulier" novalidate>
   <?= csrf_veld() ?>
