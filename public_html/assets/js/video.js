@@ -42,7 +42,7 @@ export function initVideo(video, punten, naar) {
   // Sneltoetsen op desktop: spatie, pijltjes en m. Alleen als er geen knop of veld de focus heeft.
   addEventListener('keydown', (e) => {
     if (e.target !== document.body || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!$('lichtbak').hidden || !$('start').hidden || !$('popup').hidden) return;
+    if (!$('lichtbak').hidden || !$('start').hidden || !$('popup').hidden || !$('intro').hidden) return;
     const knop = { ' ': speel, ArrowRight: $('volgend'), ArrowLeft: $('vorig'), m: geluid }[e.key];
     if (knop) { e.preventDefault(); knop.click(); }
   });

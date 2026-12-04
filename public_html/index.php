@@ -84,6 +84,20 @@ try {
   </div>
 </div>
 
+<div class="popup" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titel" hidden>
+  <div class="popup-kaart">
+    <div class="paneel-kop"><p class="label">Zo werkt het</p><h2 id="intro-titel">Vaar mee door 1929</h2></div>
+    <div class="popup-body">
+      <ol class="stappen">
+        <li><span><strong>Kijk naar de film.</strong> Een boot vaart in 1929 over de Oudegracht, van de Hamburgerbrug naar het stadhuis.</span></li>
+        <li><span><strong>Volg de boot op de kaart.</strong> Tik op een nummer op de kaart of de tijdlijn om erheen te varen.</span></li>
+        <li><span><strong>Ontdek elke plek.</strong> Bij elk punt opent een kaartje met het verhaal en foto's uit het archief.</span></li>
+      </ol>
+      <button class="knop knop-verder" id="intro-knop" type="button"><span>Start de tocht</span><svg class="ico"><use href="#i-volgend"/></svg></button>
+    </div>
+  </div>
+</div>
+
 <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titel" hidden>
   <div class="popup-kaart"></div>
 </div>

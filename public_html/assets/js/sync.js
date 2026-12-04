@@ -90,10 +90,28 @@ export async function start() {
     if (e.target.closest('[data-opnieuw]')) document.getElementById('opnieuw').click();
   });
 
-  // Startscherm
-  const verberg = () => { startscherm.hidden = true; video.play().catch(() => {}); };
-  startscherm.addEventListener('click', verberg);
+  // Startscherm, daarna de uitleg 'Zo werkt het', daarna vaart de boot.
+  const intro = document.getElementById('intro');
+  startscherm.addEventListener('click', () => {
+    startscherm.hidden = true;
+    intro.hidden = false;
+    document.getElementById('intro-knop').focus({ preventScroll: true });
+  });
+  document.getElementById('intro-knop').addEventListener('click', () => {
+    intro.hidden = true;
+    video.play().catch(() => {});
+  });
   document.getElementById('start-knop').focus();
+
+  // Zolang er een laag open is (startscherm, uitleg, popup, lichtbak) is de rest van de pagina onbereikbaar voor tab en schermlezer.
+  const lagen = ['start', 'intro', 'popup', 'lichtbak'].map((id) => document.getElementById(id));
+  const achtergrond = [document.querySelector('.kop'), document.querySelector('.scherm')];
+  new MutationObserver(() => {
+    const open = lagen.some((l) => !l.hidden);
+    achtergrond.forEach((el) => { el.inert = open; });
+    lagen[2].inert = !lagen[3].hidden; // popup onder een open lichtbak
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  achtergrond.forEach((el) => { el.inert = !startscherm.hidden; });
 
   // Ruststand: 3 minuten geen aanraking en de film staat stil, dan terug naar het startscherm.
   let laatst = Date.now();
@@ -105,6 +123,7 @@ export async function start() {
       video.currentTime = 0;
       paneel.sluitBron();
       paneel.sluitPopup(false);
+      intro.hidden = true;
       video.muted = false; // volgende bezoeker begint weer met geluid
       startscherm.hidden = false;
       document.getElementById('start-knop').focus();

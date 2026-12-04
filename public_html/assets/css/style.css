@@ -314,6 +314,22 @@ h1, h2, h3 { font-weight: 500; }
 .popup-body .bronnen { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 28px; }
 .popup-body [data-verder] { min-height: 88px; padding: 0 40px; }
 
+/* Uitleg 'Zo werkt het': genummerde stappen */
+.stappen { list-style: none; counter-reset: stap; margin: 0 0 28px; padding: 0; display: grid; gap: 20px; }
+.stappen li { counter-increment: stap; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; }
+.stappen li::before {
+  content: counter(stap);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--rood);
+  color: var(--wit);
+  font-size: 28px;
+  font-weight: 500;
+}
+.stappen strong { display: block; font-weight: 500; }
+
 /* ---- Lichtbak ---- */
 .lichtbak {
   position: fixed;
