@@ -1,4 +1,6 @@
 // Leaflet-kaart met de route, de boot en de punten.
+import { t, veld } from './taal.js';
+
 const BOOT = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#494370" stroke="#fff" stroke-width="3"/>
 <path d="M11 27h26l-4 8H15z" fill="#fff"/><path d="M23 10v15H13z" fill="#d72f19"/><path d="M25 13v12h9z" fill="#fff"/></svg>`;
 
@@ -28,7 +30,7 @@ export function initKaart(el, route, punten, opTik) {
       title: p.titel, alt: p.titel, riseOnHover: false,
     }).addTo(map);
     m.on('click', () => opTik(p));
-    m.getElement()?.setAttribute('aria-label', `Vaar naar ${p.titel}`);
+    m.getElement()?.setAttribute('aria-label', t('vaarNaar', veld(p, 'titel')));
     markers.set(p.id, m);
   });
 
@@ -37,6 +39,20 @@ export function initKaart(el, route, punten, opTik) {
     interactive: false, keyboard: false, zIndexOffset: 1000,
   }).addTo(map);
   boot.getElement()?.setAttribute('aria-hidden', 'true'); // decoratief: de positie staat ook in het paneel
+
+  // Andere taal: namen van de markers en de zoomknoppen meevertalen.
+  addEventListener('taalwissel', () => {
+    punten.forEach((p) => {
+      const m = markers.get(p.id)?.getElement();
+      m?.setAttribute('aria-label', t('vaarNaar', veld(p, 'titel')));
+      m?.setAttribute('title', veld(p, 'titel'));
+    });
+    for (const [klasse, sleutel] of [['in', 'inzoomen'], ['out', 'uitzoomen']]) {
+      const a = el.querySelector(`.leaflet-control-zoom-${klasse}`);
+      a?.setAttribute('title', t(sleutel));
+      a?.setAttribute('aria-label', t(sleutel));
+    }
+  });
 
   // De kaart volgt de boot, behalve kort nadat iemand de kaart zelf versleept.
   let volgVanaf = 0;

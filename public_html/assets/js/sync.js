@@ -3,6 +3,7 @@ import { initVideo } from './video.js';
 import { initKaart } from './kaart.js';
 import { initPaneel } from './paneel.js';
 import { bel, klik } from './geluid.js';
+import { zetTaal, huidigeTaal, standaardTaal } from './taal.js';
 
 const RUSTSTAND = 3 * 60 * 1000;
 
@@ -85,6 +86,13 @@ export async function start() {
     requestAnimationFrame(lus);
   })();
 
+  // Taal: knop in de kop en op het startscherm. Web: taal van de browser; kiosk: Nederlands.
+  document.querySelectorAll('.taal-knop').forEach((knop) => knop.addEventListener('click', (e) => {
+    e.stopPropagation(); // op het startscherm niet meteen de tocht starten
+    zetTaal(huidigeTaal() === 'nl' ? 'en' : 'nl');
+  }));
+  zetTaal(standaardTaal);
+
   // Einde van de film: slotkaart met 'Nog een keer varen'
   video.addEventListener('ended', () => { einde = true; paneel.toonEinde(punten.length); });
   // Na het einde terugspringen: de slotkaart weg, het paneel volgt weer de film.
@@ -135,6 +143,7 @@ export async function start() {
       paneel.sluitPopup(false);
       intro.hidden = true;
       video.muted = false; // volgende bezoeker begint weer met geluid
+      zetTaal(standaardTaal); // en in de standaardtaal
       startscherm.hidden = false;
       startFilmAan(true);
       document.getElementById('start-knop').focus();

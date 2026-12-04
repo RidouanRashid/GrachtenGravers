@@ -39,35 +39,36 @@ try {
 </svg>
 
 <header class="kop">
-  <h1>Ontmoet de Oudegracht</h1>
-  <button class="knop knop-licht" id="geluid" type="button" aria-pressed="true"><svg class="ico ico-geluid"><use href="#i-geluid"/></svg><svg class="ico ico-stil"><use href="#i-stil"/></svg><span>Geluid</span></button>
-  <button class="knop knop-licht" id="opnieuw" type="button"><svg class="ico"><use href="#i-opnieuw"/></svg><span>Opnieuw</span></button>
+  <h1 data-t="titel">Ontmoet de Oudegracht</h1>
+  <button class="knop knop-licht taal-knop" type="button" lang="en"><span class="taal-lang" data-t="andereTaal">English</span><span class="taal-kort" aria-hidden="true" data-t="andereTaalKort">EN</span></button>
+  <button class="knop knop-licht" id="geluid" type="button" aria-pressed="true"><svg class="ico ico-geluid"><use href="#i-geluid"/></svg><svg class="ico ico-stil"><use href="#i-stil"/></svg><span data-t="geluid">Geluid</span></button>
+  <button class="knop knop-licht" id="opnieuw" type="button"><svg class="ico"><use href="#i-opnieuw"/></svg><span data-t="opnieuw">Opnieuw</span></button>
   <div class="logo" role="img" aria-label="Het Utrechts Archief">
     <span><b>HET</b>//////////</span><span><b>UTRECHTS</b></span><span><b>ARCHIEF</b>//</span><span>///////////////</span><span>///////////////</span>
   </div>
 </header>
 
 <main class="scherm">
-  <section class="film" aria-label="Film uit 1929">
+  <section class="film" aria-label="Film uit 1929" data-t-label="filmSectie">
     <div class="video-vlak">
-      <video id="video" aria-label="Film uit 1929: een boottocht over de Oudegracht" aria-describedby="film-beschrijving" src="<?= e($inst['video_url'] ?? '') ?>" data-duur="<?= e($inst['video_duur'] ?? '') ?>"
+      <video id="video" aria-label="Film uit 1929: een boottocht over de Oudegracht" data-t-label="filmLabel" aria-describedby="film-beschrijving" src="<?= e($inst['video_url'] ?? '') ?>" data-duur="<?= e($inst['video_duur'] ?? '') ?>"
              poster="<?= e($startbeeld) ?>" preload="auto" playsinline></video>
     </div>
-    <p class="sr" id="film-beschrijving">Zwart-witfilm zonder geluid uit 1929. Een boot vaart over de Oudegracht van de Hamburgerbrug naar het stadhuis. Een tekstversie staat op de pagina Toegankelijkheid.</p>
+    <p class="sr" id="film-beschrijving" data-t="filmBeschrijving">Zwart-witfilm zonder geluid uit 1929. Een boot vaart over de Oudegracht van de Hamburgerbrug naar het stadhuis. Een tekstversie staat op de pagina Toegankelijkheid.</p>
     <div class="bediening">
-      <button class="knop knop-licht knop-terug" id="vorig" type="button"><svg class="ico"><use href="#i-vorig"/></svg><span>Vorig punt</span></button>
+      <button class="knop knop-licht knop-terug" id="vorig" type="button"><svg class="ico"><use href="#i-vorig"/></svg><span data-t="vorig">Vorig punt</span></button>
       <button class="knop knop-speel" id="speel" type="button"><svg class="ico ico-play"><use href="#i-play"/></svg><svg class="ico ico-pauze"><use href="#i-pauze"/></svg><span>Afspelen</span></button>
-      <button class="knop knop-licht knop-verder" id="volgend" type="button"><span>Volgend punt</span><svg class="ico"><use href="#i-volgend"/></svg></button>
+      <button class="knop knop-licht knop-verder" id="volgend" type="button"><span data-t="volgend">Volgend punt</span><svg class="ico"><use href="#i-volgend"/></svg></button>
     </div>
     <div class="tijdlijn" id="tijdlijn">
-      <div class="spoor" role="slider" aria-label="Tijdlijn van de film" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="spoor" role="slider" aria-label="Tijdlijn van de film" data-t-label="tijdlijn" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="balk"><div class="voortgang"></div></div>
       </div>
       <div class="stippen"></div>
     </div>
   </section>
 
-  <section class="kaart" id="kaart" aria-label="Kaart met de route van de boot"></section>
+  <section class="kaart" id="kaart" aria-label="Kaart met de route van de boot" data-t-label="kaartLabel"></section>
 
   <aside class="paneel" id="paneel" aria-live="polite" data-starttekst="<?= e($inst['starttekst'] ?? '') ?>" data-starttekst-en="<?= e($inst['starttekst_en'] ?? '') ?>"></aside>
 </main>
@@ -80,25 +81,26 @@ try {
     <span><b>HET</b>//////////</span><span><b>UTRECHTS</b></span><span><b>ARCHIEF</b>//</span><span>///////////////</span><span>///////////////</span>
   </div>
   <div class="start-kaart">
-    <p class="tag">Expo · 900 jaar Oudegracht</p>
-    <h2 id="start-titel">Ontmoet de Oudegracht</h2>
-    <p>Vaar mee door de Oudegracht van 1929. Wat zie je onderweg?</p>
-    <button class="knop knop-verder" id="start-knop" type="button"><span>Tik om te varen</span><svg class="ico"><use href="#i-volgend"/></svg></button>
+    <p class="tag" data-t="startTag">Expo · 900 jaar Oudegracht</p>
+    <button class="knop knop-licht taal-knop taal-start" type="button" lang="en"><span data-t="andereTaal">English</span></button>
+    <h2 id="start-titel" data-t="titel">Ontmoet de Oudegracht</h2>
+    <p data-t="startTekst">Vaar mee door de Oudegracht van 1929. Wat zie je onderweg?</p>
+    <button class="knop knop-verder" id="start-knop" type="button"><span data-t="startKnop">Tik om te varen</span><svg class="ico"><use href="#i-volgend"/></svg></button>
   </div>
-  <p class="start-links"><a href="toegankelijkheid.php">Toegankelijkheid</a> · <a href="toegankelijkheid.php#film">Tekstversie van de film</a></p>
+  <p class="start-links"><a href="toegankelijkheid.php" data-t="toegankelijkheid">Toegankelijkheid</a> · <a href="toegankelijkheid.php#film" data-t="tekstversie">Tekstversie van de film</a></p>
 </div>
 
 <div class="popup" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titel" hidden>
   <div class="popup-kaart">
-    <div class="paneel-kop"><p class="label">Zo werkt het</p><h2 id="intro-titel">Vaar mee door 1929</h2></div>
+    <div class="paneel-kop"><p class="label" data-t="introLabel">Zo werkt het</p><h2 id="intro-titel" data-t="introTitel">Vaar mee door 1929</h2></div>
     <div class="popup-body">
       <ol class="stappen">
-        <li><span><strong>Kijk naar de film.</strong> Een boot vaart in 1929 over de Oudegracht, van de Hamburgerbrug naar het stadhuis.</span></li>
-        <li><span><strong>Volg de boot op de kaart.</strong> Tik op een nummer op de kaart of de tijdlijn om erheen te varen.</span></li>
-        <li><span><strong>Ontdek elke plek.</strong> Bij elk punt opent een kaartje met het verhaal en foto's uit het archief.</span></li>
+        <li><span><strong data-t="stap1Kop">Kijk naar de film.</strong> <span data-t="stap1">Een boot vaart in 1929 over de Oudegracht, van de Hamburgerbrug naar het stadhuis.</span></span></li>
+        <li><span><strong data-t="stap2Kop">Volg de boot op de kaart.</strong> <span data-t="stap2">Tik op een nummer op de kaart of de tijdlijn om erheen te varen.</span></span></li>
+        <li><span><strong data-t="stap3Kop">Ontdek elke plek.</strong> <span data-t="stap3">Bij elk punt opent een kaartje met het verhaal en foto's uit het archief.</span></span></li>
       </ol>
-      <p class="intro-tekstversie">Liever lezen? Bekijk de <a href="toegankelijkheid.php#film">tekstversie van de film</a>.</p>
-      <button class="knop knop-verder" id="intro-knop" type="button"><span>Start de tocht</span><svg class="ico"><use href="#i-volgend"/></svg></button>
+      <p class="intro-tekstversie"><span data-t="lieverLezen">Liever lezen? Bekijk de</span> <a href="toegankelijkheid.php#film" data-t="tekstversieLink">tekstversie van de film</a>.</p>
+      <button class="knop knop-verder" id="intro-knop" type="button"><span data-t="startTocht">Start de tocht</span><svg class="ico"><use href="#i-volgend"/></svg></button>
     </div>
   </div>
 </div>
@@ -107,10 +109,10 @@ try {
   <div class="popup-kaart"></div>
 </div>
 
-<div class="lichtbak" id="lichtbak" role="dialog" aria-modal="true" aria-label="Bron uit het archief" hidden>
-  <button class="knop knop-licht sluit" type="button"><svg class="ico"><use href="#i-sluit"/></svg><span>Sluiten</span></button>
-  <button class="knop knop-licht lb-pijl lb-vorige" type="button" aria-label="Vorige bron"><svg class="ico"><use href="#i-vorig"/></svg></button>
-  <button class="knop knop-licht lb-pijl lb-volgende" type="button" aria-label="Volgende bron"><svg class="ico"><use href="#i-volgend"/></svg></button>
+<div class="lichtbak" id="lichtbak" role="dialog" aria-modal="true" aria-label="Bron uit het archief" data-t-label="bronDialoog" hidden>
+  <button class="knop knop-licht sluit" type="button"><svg class="ico"><use href="#i-sluit"/></svg><span data-t="sluiten">Sluiten</span></button>
+  <button class="knop knop-licht lb-pijl lb-vorige" type="button" aria-label="Vorige bron" data-t-label="vorigeBron"><svg class="ico"><use href="#i-vorig"/></svg></button>
+  <button class="knop knop-licht lb-pijl lb-volgende" type="button" aria-label="Volgende bron" data-t-label="volgendeBron"><svg class="ico"><use href="#i-volgend"/></svg></button>
   <figure>
     <div class="lb-media"></div>
     <figcaption></figcaption>

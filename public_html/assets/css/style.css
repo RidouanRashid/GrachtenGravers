@@ -93,6 +93,9 @@ h1, h2, h3 { font-weight: 500; }
 }
 .kop h1 { margin: 0; font-size: var(--titel); flex: 1; }
 .kop .knop { white-space: nowrap; }
+.taal-kort { display: none; }
+.start-kaart { position: relative; }
+.taal-start { position: absolute; top: 28px; right: 32px; min-height: 52px; padding: 0 18px; font-size: 20px; }
 .logo {
   display: flex;
   flex-direction: column;
@@ -383,7 +386,7 @@ a.knop { text-decoration: none; }
 .scenes dd { margin: 0; }
 .datum { color: #666; font-size: 18px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.start-links { position: absolute; left: 6vw; bottom: 16px; margin: 0; font-size: 18px; }
+.start-links { position: absolute; left: 6vw; bottom: 16px; margin: 0; padding: 6px 12px; background: rgb(0 0 0 / .65); font-size: 18px; }
 .start-links a { color: var(--wit); }
 .intro-tekstversie { margin: -12px 0 24px; font-size: 18px; }
 .intro-tekstversie a { color: var(--groen); font-weight: 500; }
@@ -419,6 +422,9 @@ a.knop { text-decoration: none; }
   .kop h1 { font-size: 22px; min-width: 0; }
   .kop .knop { padding: 0; min-width: 52px; min-height: 52px; }
   .kop .knop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .kop .logo { display: none; } /* plaats voor de taalknop; het logo staat op het startscherm */
+  .kop .taal-knop .taal-kort { display: inline; position: static; width: auto; height: auto; overflow: visible; clip: auto; font-weight: 500; }
+  .taal-start { top: 16px; right: 16px; }
   .scherm { grid-template-columns: 1fr; grid-template-rows: auto 320px auto; grid-template-areas: "film" "kaart" "paneel"; }
   .bediening { grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; }
   .bediening .knop { min-height: var(--raak); padding: 0 8px; gap: 6px; font-size: 16px; white-space: normal; line-height: 1.15; }

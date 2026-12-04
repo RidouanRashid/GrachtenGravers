@@ -1,5 +1,6 @@
 // Videospeler zonder standaard controls: eigen knoppen en een tijdlijn met de punten.
 import { zetGeluid, startVaren, stopVaren } from './geluid.js';
+import { t, veld } from './taal.js';
 
 export function initVideo(video, punten, naar) {
   const $ = (id) => document.getElementById(id);
@@ -14,7 +15,7 @@ export function initVideo(video, punten, naar) {
   const speelLabel = speel.querySelector('span');
   const knopStaat = () => {
     speel.classList.toggle('speelt', !video.paused);
-    speelLabel.textContent = video.paused ? 'Afspelen' : 'Pauze';
+    speelLabel.textContent = t(video.paused ? 'afspelen' : 'pauze');
   };
   video.addEventListener('play', knopStaat);
   // Film laadt niet (bestand weg, geen netwerk): zeg het, de kaart en de verhalen blijven werken.
@@ -22,7 +23,8 @@ export function initVideo(video, punten, naar) {
     const melding = document.createElement('p');
     melding.className = 'video-fout';
     melding.setAttribute('role', 'alert');
-    melding.textContent = 'De film kan nu niet worden afgespeeld. De kaart en de verhalen werken wel: tik op een nummer.';
+    melding.dataset.t = 'filmFout'; // wordt bij een taalwissel meevertaald
+    melding.textContent = t('filmFout');
     video.parentElement.append(melding);
   });
   video.addEventListener('pause', knopStaat);
@@ -72,7 +74,7 @@ export function initVideo(video, punten, naar) {
       b.className = 'stip';
       b.style.left = `${(p.tijd_start / duur()) * 100}%`;
       b.textContent = i + 1;
-      b.setAttribute('aria-label', `Vaar naar ${p.titel}`);
+      b.setAttribute('aria-label', t('vaarNaar', veld(p, 'titel')));
       b.addEventListener('click', () => naar(p));
       stippenEl.append(b);
       stippen.set(p.id, b);
@@ -93,9 +95,11 @@ export function initVideo(video, punten, naar) {
     if (stap) { e.preventDefault(); video.currentTime = Math.min(duur(), Math.max(0, video.currentTime + stap)); }
   });
 
+  addEventListener('taalwissel', () => { knopStaat(); tekenStippen(); });
+
   return {
-    voortgang(t) {
-      const pct = Math.min(100, (t / duur()) * 100);
+    voortgang(tijd) {
+      const pct = Math.min(100, (tijd / duur()) * 100);
       voortgang.style.width = `${pct}%`;
       spoor.setAttribute('aria-valuenow', Math.round(pct));
     },
