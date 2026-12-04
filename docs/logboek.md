@@ -37,6 +37,16 @@ Het werk van 27 november stond nog lokaal en is vandaag in één keer op GitHub 
 
 Ook vandaag: testrapport, logboek en demo-draaiboek geschreven, en Trello bijgewerkt (6 nieuwe kaarten in Klaar).
 
+Daarna is het product naast de vragen en antwoorden van HUA gelegd. Ontbrekend waren geluiden, taalkeuze, een scherm dat van een afstand trekt en een toegankelijkheidsverklaring:
+
+| Commit | Wat |
+|---|---|
+| `3602c25` | Geluiden: water en motor, bel bij aankomst, klik bij tikken (Web Audio, geen bestanden) |
+| `9fff4b3` | Startscherm: film speelt stil op de achtergrond |
+| `9b95eca` | Toegankelijkheidspagina met tekstversie van de film |
+| `80785af` | Engelse teksten in database, API en CMS |
+| `1a4e502` | Taalkeuze Nederlands/Engels op de site |
+
 ## Keuzes en waarom
 
 - **Eigen CMS in PHP, geen WordPress** (TO hoofdstuk 5): het koppelen van punten aan tijden in de film en aan een plek op de kaart past niet in een standaard-CMS.

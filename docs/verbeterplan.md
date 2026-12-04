@@ -77,3 +77,18 @@ Volgorde op impact (weging × gat). Elke stap is apart getest en gecommit.
 - Demovideo opnemen volgens `docs/demo-draaiboek.md` en de presentatie maken.
 - Testen op het echte digibord (T16, touch met meerdere vingers), in Safari op iPad, en de gebruikerstest met een familie.
 - De film in hogere resolutie en de controle van de teksten en de Kalisbrug door HUA.
+
+## Vragen en antwoorden van HUA
+
+| Vraag | Antwoord HUA | Stand |
+|---|---|---|
+| Taal instellen | Wens, geen must | ✔ Nederlands en Engels |
+| Huisstijl | Huisstijldocument aangeleverd | ◐ Stijl van hetutrechtsarchief.nl; logo, slashes en lettertype uit het document. Leg deze keuze uit in de presentatie. |
+| Video in beeld | Vrij | ✔ De film is de basis |
+| Quiz of game | Mag | – Niet gebouwd |
+| Geluid | Geen muziek, wel geluiden | ✔ Water, motor, bel en klik |
+| Toegankelijkheid | Richtlijnen Rijksoverheid | ✔ Basis plus verklaring en tekstversie van de film; een officiële audit ontbreekt nog |
+| Begin | Korte uitleg in een wegklikbare popup, aantrekkelijk op afstand | ✔ "Zo werkt het", film op de achtergrond van het startscherm |
+| Bediening video | Slepen of knoppen, vrij | ✔ Tijdlijn slepen, knoppen, kaart |
+| Animaties | Ondersteunend en functioneel | ✔ Uit bij minder beweging |
+| Laten zien waar je bent | Misschien een mini-map | ✔ Kaart met boot en afgelegde route, tijdlijn, "Punt 3 van 8" |

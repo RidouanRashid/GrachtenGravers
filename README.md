@@ -17,8 +17,13 @@ docs/             technisch ontwerp, plan van aanpak, testrapport, logboek, demo
 ## Lokaal
 
 1. Kopieer `includes/config.example.php` naar `includes/config.php` en vul de databasegegevens in. `config.php` staat bewust niet in git.
-2. Maak de database aan en importeer `database/schema.sql`, `database/gebruikers.sql` en `database/seed.sql`.
+2. Maak de database aan en importeer `database/schema.sql`, `database/gebruikers.sql`, `database/seed.sql` en `database/engels.sql`.
+   Draait er al een database van vóór 4 december 2026? Importeer dan eerst `database/migratie-engels.sql` en daarna `database/engels.sql`.
 3. Maak de eerste beheerder met `php tools/maak_beheerder.php "Naam" email@voorbeeld.nl`. Daarna maak je nieuwe accounts in het CMS onder Beheerders.
+
+Taal: Nederlands en Engels (knop in de kop en op het startscherm). Engelse teksten vul je in het CMS in; leeg = Nederlands.
+Geluid: water en motor tijdens het varen, een bel bij elk punt, een tikje bij knoppen. Gemaakt met Web Audio in `assets/js/geluid.js`, zonder geluidsbestanden; de film zelf is stil.
+Toegankelijkheid: `toegankelijkheid.php` met de verklaring en een tekstversie van de film.
 
 Sneltoetsen op de site (desktop): spatie = afspelen/pauze, ← → = vorig/volgend punt, m = geluid aan/uit. In de lichtbak bladeren ← → tussen de bronnen.
 
@@ -30,7 +35,7 @@ In de Docker amp-stack (`~/Sites/localhost` = `/var/www/html`, database-host `my
 ## Live zetten
 
 1. Upload `public_html/` naar de webroot en `includes/` één map hoger (naast `public_html`).
-2. Maak de database aan en importeer `database/schema.sql` en daarna `database/seed.sql`.
+2. Maak de database aan en importeer `database/schema.sql`, `database/seed.sql` en `database/engels.sql`.
 3. Zet de wachtwoorden in `database/gebruikers.sql` en voer het uit. Kopieer `includes/config.example.php` naar `includes/config.php` en zet dezelfde gegevens erin, met `'debug' => false`.
 4. Maak een beheerder: `php tools/maak_beheerder.php "Naam" naam@hetutrechtsarchief.nl`
 5. Zet de film in `public_html/media/` en vul het pad en de lengte in bij CMS > Instellingen.

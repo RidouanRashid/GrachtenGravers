@@ -1,6 +1,6 @@
 # Testrapport – Ontmoet de Oudegracht
 
-Versie: 4 december 2026 · Testcases uit het Technisch Ontwerp, hoofdstuk 9, plus de functies die daarna zijn toegevoegd.
+Versie: 4 december 2026 (bijgewerkt na de vragen en antwoorden van HUA) · Testcases uit het Technisch Ontwerp, hoofdstuk 9, plus de functies die daarna zijn toegevoegd.
 
 ## Testomgeving
 
@@ -52,6 +52,16 @@ Versie: 4 december 2026 · Testcases uit het Technisch Ontwerp, hoofdstuk 9, plu
 | CMS: beheerders | C | ✔ 9 gevallen: kort wachtwoord, ongelijk, ongeldig e-mailadres, dubbel e-mailadres, XSS in de naam, aanmaken, inloggen met het nieuwe account, jezelf verwijderen (geweigerd), een ander verwijderen |
 | CMS: eigen wachtwoord wijzigen | C | ✔ Fout huidig wachtwoord, te kort en ongelijk worden geweigerd. Na wijzigen werkt het oude wachtwoord niet meer en het nieuwe wel. |
 | CMS: "Speel vanaf hier", uitleg per pagina | C | ✔ Aanwezig op punten, route, bronnen, instellingen en beheerders |
+
+## Wensen uit de vragen en antwoorden van HUA
+
+| Functie | Methode | Uitkomst |
+|---|---|---|
+| Geluiden (geen muziek) | S | ✔ Aantal geluidsbronnen geteld: een tikje bij knoppen (1), water en motor bij afspelen (3 oscillatoren + ruis), een bel met twee slagen bij aankomst (6). Bij geluid uit worden er geen nieuwe gemaakt. Het geluidsspoor van de film is stil (−90 dB, gemeten met ffmpeg). **Niet beluisterd op het digibord.** |
+| Startscherm trekt van een afstand | S, B | ✔ De film speelt zonder geluid achter de startkaart en stopt bij de start. Na de ruststand speelt hij weer. |
+| Taal NL/EN | S | ✔ Startscherm, uitleg, popup, lichtbak, bediening, aria-labels, `lang` en de paginatitel wisselen mee. Open popup en lichtbak worden opnieuw getekend. Na de ruststand terug naar de standaardtaal. Op mobiel 3 knoppen van 52 px, zonder horizontaal scrollen. |
+| Engelse teksten in het CMS | C | ✔ Engelse titel van een punt opgeslagen, zichtbaar in de API en weer teruggezet. Velden staan ook bij bronnen en instellingen. |
+| Toegankelijkheidspagina | B | ✔ Verklaring en tekstversie van de film; bereikbaar vanaf het startscherm en de uitleg. |
 
 ## Responsiviteit
 
