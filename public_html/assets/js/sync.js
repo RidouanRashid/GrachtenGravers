@@ -92,6 +92,7 @@ export async function start() {
       video.pause();
       video.currentTime = 0;
       paneel.sluitBron();
+      video.muted = false; // volgende bezoeker begint weer met geluid
       startscherm.hidden = false;
       document.getElementById('start-knop').focus();
     }

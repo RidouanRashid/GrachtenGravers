@@ -18,7 +18,9 @@ docs/             technisch ontwerp, plan van aanpak, bronmateriaal en huisstijl
 
 1. Kopieer `includes/config.example.php` naar `includes/config.php` en vul de databasegegevens in. `config.php` staat bewust niet in git.
 2. Maak de database aan en importeer `database/schema.sql`, `database/gebruikers.sql` en `database/seed.sql`.
-3. Maak een beheerder met `php tools/maak_beheerder.php "Naam" email@voorbeeld.nl`.
+3. Maak de eerste beheerder met `php tools/maak_beheerder.php "Naam" email@voorbeeld.nl`. Daarna maak je nieuwe accounts in het CMS onder Beheerders.
+
+Sneltoetsen op de site (desktop): spatie = afspelen/pauze, ← → = vorig/volgend punt, m = geluid aan/uit. In de lichtbak bladeren ← → tussen de bronnen.
 
 In de Docker amp-stack (`~/Sites/localhost` = `/var/www/html`, database-host `mysql_db`):
 

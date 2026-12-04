@@ -13,18 +13,28 @@ export function initPaneel(el, opBron) {
   const lbMedia = lb.querySelector('.lb-media');
   const lbTekst = lb.querySelector('figcaption');
   const sluitKnop = lb.querySelector('.sluit');
+  const vorigeKnop = lb.querySelector('.lb-vorige');
+  const volgendeKnop = lb.querySelector('.lb-volgende');
   let bronnen = [];
+  let huidig = 0;
   let terug = null;
 
-  function openBron(b, knop) {
-    opBron();
-    terug = knop;
+  function toonBron(i) {
+    huidig = (i + bronnen.length) % bronnen.length; // rondbladeren: na de laatste komt de eerste
+    const b = bronnen[huidig];
     lbMedia.innerHTML = isPdf(b)
       ? `<iframe src="${esc(b.bestand)}" title="${esc(b.titel)}"></iframe>`
       : `<img src="${esc(b.bestand)}" alt="${esc(b.titel)}">`;
     lbTekst.innerHTML = `<strong>${esc(b.titel)}${b.jaar ? ` (${esc(b.jaar)})` : ''}</strong>
       ${b.bijschrift ? `<span>${esc(b.bijschrift)}</span>` : ''}
-      <small>Het Utrechts Archief${b.archiefnummer ? ` · archiefnummer ${esc(b.archiefnummer)}` : ''}</small>`;
+      <small>${bronnen.length > 1 ? `${huidig + 1} van ${bronnen.length} · ` : ''}Het Utrechts Archief${b.archiefnummer ? ` · archiefnummer ${esc(b.archiefnummer)}` : ''}</small>`;
+  }
+
+  function openBron(i, knop) {
+    opBron();
+    terug = knop;
+    vorigeKnop.hidden = volgendeKnop.hidden = bronnen.length < 2;
+    toonBron(i);
     lb.hidden = false;
     sluitKnop.focus();
   }
@@ -37,8 +47,24 @@ export function initPaneel(el, opBron) {
   }
 
   sluitKnop.addEventListener('click', sluitBron);
-  lb.addEventListener('click', (e) => { if (e.target === lb) sluitBron(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') sluitBron(); });
+  vorigeKnop.addEventListener('click', () => toonBron(huidig - 1));
+  volgendeKnop.addEventListener('click', () => toonBron(huidig + 1));
+  addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') sluitBron();
+    if (e.key === 'ArrowLeft' && bronnen.length > 1) toonBron(huidig - 1);
+    if (e.key === 'ArrowRight' && bronnen.length > 1) toonBron(huidig + 1);
+  });
+  // Vegen: meer dan 60 px opzij is bladeren, geen tik op de achtergrond.
+  let startX = null;
+  let geveegd = false;
+  lb.addEventListener('pointerdown', (e) => { startX = e.clientX; geveegd = false; });
+  lb.addEventListener('pointerup', (e) => {
+    const dx = startX === null ? 0 : e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 60 && bronnen.length > 1) { geveegd = true; toonBron(huidig + (dx < 0 ? 1 : -1)); }
+  });
+  lb.addEventListener('click', (e) => { if (e.target === lb && !geveegd) sluitBron(); });
 
   el.addEventListener('click', (e) => {
     const meer = e.target.closest('.lees-meer');
@@ -50,7 +76,7 @@ export function initPaneel(el, opBron) {
       return;
     }
     const bron = e.target.closest('[data-bron]');
-    if (bron) openBron(bronnen[bron.dataset.bron], bron);
+    if (bron) openBron(Number(bron.dataset.bron), bron);
   });
 
   function toon(p, nr, totaal) {

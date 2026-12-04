@@ -34,10 +34,13 @@ try {
   <symbol id="i-pauze" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z" fill="currentColor"/></symbol>
   <symbol id="i-opnieuw" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
   <symbol id="i-sluit" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="i-geluid" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-stil" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
 </svg>
 
 <header class="kop">
   <h1>Ontmoet de Oudegracht</h1>
+  <button class="knop knop-licht" id="geluid" type="button" aria-pressed="true"><svg class="ico ico-geluid"><use href="#i-geluid"/></svg><svg class="ico ico-stil"><use href="#i-stil"/></svg><span>Geluid</span></button>
   <button class="knop knop-licht" id="opnieuw" type="button"><svg class="ico"><use href="#i-opnieuw"/></svg><span>Opnieuw</span></button>
   <div class="logo" role="img" aria-label="Het Utrechts Archief">
     <span><b>HET</b>//////////</span><span><b>UTRECHTS</b></span><span><b>ARCHIEF</b>//</span><span>///////////////</span><span>///////////////</span>
@@ -83,6 +86,8 @@ try {
 
 <div class="lichtbak" id="lichtbak" role="dialog" aria-modal="true" aria-label="Bron uit het archief" hidden>
   <button class="knop knop-licht sluit" type="button"><svg class="ico"><use href="#i-sluit"/></svg><span>Sluiten</span></button>
+  <button class="knop knop-licht lb-pijl lb-vorige" type="button" aria-label="Vorige bron"><svg class="ico"><use href="#i-vorig"/></svg></button>
+  <button class="knop knop-licht lb-pijl lb-volgende" type="button" aria-label="Volgende bron"><svg class="ico"><use href="#i-volgend"/></svg></button>
   <figure>
     <div class="lb-media"></div>
     <figcaption></figcaption>

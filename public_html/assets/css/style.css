@@ -68,6 +68,10 @@ h1, h2, h3 { font-weight: 500; }
 .knop-verder:active .ico { transform: translateX(4px); }
 .knop-terug:active .ico { transform: translateX(-4px); }
 #opnieuw:active .ico { transform: rotate(-90deg); }
+/* Geluidsknop: luidspreker met golven of met een kruisje */
+#geluid .ico-stil, #geluid.stil .ico-geluid { display: none; }
+#geluid.stil .ico-stil { display: block; }
+#geluid.stil { color: var(--rood); --rand: var(--rood); box-shadow: inset 0 0 0 2px var(--rood), inset 0 -5px 0 var(--rood); }
 /* Afspeelknop: icoon wisselt tussen afspelen en pauze */
 .knop-speel .ico-pauze, .knop-speel.speelt .ico-play { display: none; }
 .knop-speel.speelt .ico-pauze { display: block; }
@@ -278,11 +282,15 @@ h1, h2, h3 { font-weight: 500; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 96px 48px 32px;
+  padding: 96px 128px 32px;
   background: rgb(51 51 51 / .97);
   color: var(--wit);
 }
 .lichtbak .sluit { position: absolute; top: 16px; right: 24px; }
+.lichtbak { touch-action: pan-y; } /* horizontaal vegen is bladeren */
+.lb-pijl { position: absolute; top: 50%; width: 80px; height: 96px; padding: 0; margin-top: -48px; font-size: 32px; }
+.lb-vorige { left: 24px; }
+.lb-volgende { right: 24px; }
 .lichtbak figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; max-height: 100%; max-width: 1400px; }
 .lb-media { min-height: 0; display: flex; justify-content: center; }
 .lb-media img { max-height: calc(100vh - 300px); object-fit: contain; }
@@ -324,7 +332,10 @@ h1, h2, h3 { font-weight: 500; }
   :root { --tekst: 18px; --titel: 26px; --ruimte: 12px; }
   .kop { padding-left: 16px; gap: 12px; }
   .kop .logo { margin-right: 0; font-size: 8px; padding: 8px 10px; }
-  .kop .knop { padding: 0 14px; }
+  .kop { gap: 8px; }
+  .kop h1 { font-size: 22px; min-width: 0; }
+  .kop .knop { padding: 0; min-width: 52px; min-height: 52px; }
+  .kop .knop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .scherm { grid-template-columns: 1fr; grid-template-rows: auto 320px auto; grid-template-areas: "film" "kaart" "paneel"; }
   .bediening { grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; }
   .bediening .knop { min-height: var(--raak); padding: 0 8px; gap: 6px; font-size: 16px; white-space: normal; line-height: 1.15; }
@@ -336,5 +347,8 @@ h1, h2, h3 { font-weight: 500; }
   .start { padding: 16px; }
   .start .logo { right: 16px; font-size: 11px; padding: 10px 12px; }
   .start-kaart { padding: 24px; }
-  .lichtbak { padding: 88px 16px 16px; }
+  .lichtbak { padding: 88px 16px 96px; }
+  .lb-pijl { top: auto; bottom: 16px; margin-top: 0; width: 64px; height: 64px; }
+  .lb-vorige { left: 16px; }
+  .lb-volgende { right: 16px; }
 }

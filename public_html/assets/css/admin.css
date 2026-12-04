@@ -73,8 +73,8 @@ legend { font-weight: 500; padding: 4px 10px; background: var(--groen); color: #
 .tabel { width: 100%; border-collapse: collapse; background: #fff; }
 .tabel th, .tabel td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--lijn); vertical-align: middle; }
 .tabel th { background: var(--groen); color: #fff; font-weight: 500; }
-.acties { display: flex; gap: 8px; justify-content: flex-end; }
-.acties form { margin: 0; }
+.acties { text-align: right; white-space: nowrap; }
+.acties > * { display: inline-flex; margin: 0 0 0 8px; vertical-align: middle; }
 .mini { width: 72px; height: 54px; object-fit: cover; display: block; }
 .kiezer { margin-bottom: 16px; }
 

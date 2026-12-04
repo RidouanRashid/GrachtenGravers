@@ -3,7 +3,7 @@
 function admin_kop(string $titel, ?array $beheerder = null, bool $kaart = false): void
 {
     $pagina = basename($_SERVER['SCRIPT_NAME']);
-    $menu = ['dashboard.php' => 'Dashboard', 'punten.php' => 'Punten', 'bronnen.php' => 'Bronnen', 'route.php' => 'Route', 'instellingen.php' => 'Instellingen'];
+    $menu = ['dashboard.php' => 'Dashboard', 'punten.php' => 'Punten', 'bronnen.php' => 'Bronnen', 'route.php' => 'Route', 'instellingen.php' => 'Instellingen', 'beheerders.php' => 'Beheerders'];
     ?>
 <!doctype html>
 <html lang="nl">

@@ -31,6 +31,22 @@ export function initVideo(video, punten, naar) {
     video.play().catch(() => {});
   });
 
+  // Geluid aan/uit: het icoon en aria-pressed volgen video.muted.
+  const geluid = $('geluid');
+  geluid.addEventListener('click', () => { video.muted = !video.muted; });
+  video.addEventListener('volumechange', () => {
+    geluid.classList.toggle('stil', video.muted);
+    geluid.setAttribute('aria-pressed', String(!video.muted));
+  });
+
+  // Sneltoetsen op desktop: spatie, pijltjes en m. Alleen als er geen knop of veld de focus heeft.
+  addEventListener('keydown', (e) => {
+    if (e.target !== document.body || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!$('lichtbak').hidden || !$('start').hidden) return;
+    const knop = { ' ': speel, ArrowRight: $('volgend'), ArrowLeft: $('vorig'), m: geluid }[e.key];
+    if (knop) { e.preventDefault(); knop.click(); }
+  });
+
   // Stippen op de tijdlijn, genummerd zoals op de kaart.
   const stippen = new Map();
   function tekenStippen() {
