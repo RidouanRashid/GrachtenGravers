@@ -25,6 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'titel' => veld_tekst('titel', 'Titel', 150, $fouten),
         'tekst_kort' => veld_tekst('tekst_kort', 'Korte tekst', 2000, $fouten),
         'tekst_lang' => veld_tekst('tekst_lang', 'Lange tekst', 10000, $fouten, false),
+        'titel_en' => veld_tekst('titel_en', 'Engelse titel', 150, $fouten, false),
+        'tekst_kort_en' => veld_tekst('tekst_kort_en', 'Engelse korte tekst', 2000, $fouten, false),
+        'tekst_lang_en' => veld_tekst('tekst_lang_en', 'Engelse lange tekst', 10000, $fouten, false),
         'lat' => veld_getal('lat', 'Breedtegraad', -90, 90, $fouten),
         'lng' => veld_getal('lng', 'Lengtegraad', -180, 180, $fouten),
         'tijd_start' => veld_getal('tijd_start', 'Starttijd', 0, $maxTijd, $fouten),
@@ -72,6 +75,20 @@ if ($punt !== null) {
   <label>Lange tekst, voor volwassenen (Lees meer) <?= fout($fouten, 'tekst_lang') ?>
     <textarea name="tekst_lang" rows="6"><?= e($w['tekst_lang'] ?? '') ?></textarea>
   </label>
+
+  <fieldset>
+    <legend>Engels (optioneel)</legend>
+    <p class="uitleg">Leeg gelaten? Dan ziet een Engelstalige bezoeker de Nederlandse tekst.</p>
+    <label>Engelse titel <?= fout($fouten, 'titel_en') ?>
+      <input name="titel_en" maxlength="150" lang="en" value="<?= e($w['titel_en'] ?? '') ?>">
+    </label>
+    <label>Engelse korte tekst <?= fout($fouten, 'tekst_kort_en') ?>
+      <textarea name="tekst_kort_en" rows="3" lang="en"><?= e($w['tekst_kort_en'] ?? '') ?></textarea>
+    </label>
+    <label>Engelse lange tekst <?= fout($fouten, 'tekst_lang_en') ?>
+      <textarea name="tekst_lang_en" rows="5" lang="en"><?= e($w['tekst_lang_en'] ?? '') ?></textarea>
+    </label>
+  </fieldset>
 
   <fieldset>
     <legend>Moment in de video</legend>

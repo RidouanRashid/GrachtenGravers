@@ -35,6 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'type' => $type,
         'titel' => veld_tekst('titel', 'Titel', 150, $fouten),
         'bijschrift' => veld_tekst('bijschrift', 'Bijschrift', 2000, $fouten, false),
+        'titel_en' => veld_tekst('titel_en', 'Engelse titel', 150, $fouten, false),
+        'bijschrift_en' => veld_tekst('bijschrift_en', 'Engels bijschrift', 2000, $fouten, false),
         'jaar' => veld_geheel('jaar', 'Jaar', 1000, (int) date('Y'), $fouten, false),
         'archiefnummer' => veld_tekst('archiefnummer', 'Archiefnummer', 100, $fouten, false),
         'volgorde' => veld_geheel('volgorde', 'Volgorde', 0, 9999, $fouten),
@@ -120,6 +122,15 @@ if ($bron !== null) {
   <label>Bijschrift <?= fout($fouten, 'bijschrift') ?>
     <textarea name="bijschrift" rows="3"><?= e($w['bijschrift'] ?? '') ?></textarea>
   </label>
+  <fieldset>
+    <legend>Engels (optioneel)</legend>
+    <label>Engelse titel <?= fout($fouten, 'titel_en') ?>
+      <input name="titel_en" maxlength="150" lang="en" value="<?= e($w['titel_en'] ?? '') ?>">
+    </label>
+    <label>Engels bijschrift <?= fout($fouten, 'bijschrift_en') ?>
+      <textarea name="bijschrift_en" rows="3" lang="en"><?= e($w['bijschrift_en'] ?? '') ?></textarea>
+    </label>
+  </fieldset>
   <div class="rij">
     <label>Jaar <?= fout($fouten, 'jaar') ?>
       <input name="jaar" inputmode="numeric" value="<?= e($w['jaar'] ?? '') ?>">

@@ -69,7 +69,7 @@ try {
 
   <section class="kaart" id="kaart" aria-label="Kaart met de route van de boot"></section>
 
-  <aside class="paneel" id="paneel" aria-live="polite" data-starttekst="<?= e($inst['starttekst'] ?? '') ?>"></aside>
+  <aside class="paneel" id="paneel" aria-live="polite" data-starttekst="<?= e($inst['starttekst'] ?? '') ?>" data-starttekst-en="<?= e($inst['starttekst_en'] ?? '') ?>"></aside>
 </main>
 
 <div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="start-titel"

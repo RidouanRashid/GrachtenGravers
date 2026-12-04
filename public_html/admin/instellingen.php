@@ -18,6 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'video_url' => $video,
         'video_duur' => veld_getal('video_duur', 'Lengte van de video', 0, 99999.99, $fouten),
         'starttekst' => veld_tekst('starttekst', 'Starttekst', 2000, $fouten),
+        'starttekst_en' => veld_tekst('starttekst_en', 'Engelse starttekst', 2000, $fouten, false),
     ];
     if (!$fouten) {
         $st = $pdo->prepare('INSERT INTO instellingen (sleutel, waarde) VALUES (?, ?) ON DUPLICATE KEY UPDATE waarde = VALUES(waarde)');
@@ -53,6 +54,9 @@ admin_kop('Instellingen', $beheerder);
   </fieldset>
   <label>Starttekst in het infopaneel <?= fout($fouten, 'starttekst') ?>
     <textarea name="starttekst" rows="5" required><?= e($w['starttekst'] ?? '') ?></textarea>
+  </label>
+  <label>Engelse starttekst (optioneel) <?= fout($fouten, 'starttekst_en') ?>
+    <textarea name="starttekst_en" rows="5" lang="en"><?= e($w['starttekst_en'] ?? '') ?></textarea>
   </label>
   <button class="knop">Opslaan</button>
 </form>
