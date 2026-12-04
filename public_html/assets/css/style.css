@@ -274,6 +274,46 @@ h1, h2, h3 { font-weight: 500; }
 .start p { margin: 0 0 32px; font-size: clamp(22px, 2vw, 32px); }
 .start .knop { min-height: 96px; padding: 0 40px; font-size: clamp(26px, 2.4vw, 40px); }
 
+/* ---- Popup bij aankomst op een punt ---- */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 2500; /* boven de site, onder de lichtbak */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: rgb(51 51 51 / .75);
+}
+.popup-kaart {
+  width: min(960px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--wit);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .35);
+  animation: inschuiven .3s ease-out both;
+}
+.popup-kaart .paneel-kop { padding: 28px 36px 32px; }
+.popup-kaart .paneel-kop .label { margin: 0 0 6px; font-size: 20px; }
+.popup-kaart .paneel-kop h2 { margin: 0; font-size: 48px; line-height: 1.1; }
+.popup-body { padding: 28px 36px 36px; }
+.popup-body p { margin: 0 0 14px; }
+.popup-body .kort { font-size: 1.1em; }
+.popup-body .lang { margin-top: 8px; padding-left: 16px; border-left: 4px solid var(--kaartkleur, var(--groen)); }
+.popup-body h3 {
+  display: block;
+  width: fit-content;
+  margin: 24px 0 12px;
+  padding: 5px 10px;
+  background: var(--rood);
+  color: var(--wit);
+  font-size: 18px;
+  font-weight: 400;
+}
+.popup-body .bronnen { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-bottom: 28px; }
+.popup-body [data-verder] { min-height: 88px; padding: 0 40px; }
+
 /* ---- Lichtbak ---- */
 .lichtbak {
   position: fixed;
@@ -348,6 +388,11 @@ h1, h2, h3 { font-weight: 500; }
   .start .logo { right: 16px; font-size: 11px; padding: 10px 12px; }
   .start-kaart { padding: 24px; }
   .lichtbak { padding: 88px 16px 96px; }
+  .popup { padding: 12px; }
+  .popup-kaart .paneel-kop, .popup-body { padding-left: 20px; padding-right: 20px; }
+  .popup-kaart .paneel-kop h2 { font-size: 30px; }
+  .popup-body .bronnen { grid-template-columns: 1fr 1fr; }
+  .popup-body [data-verder] { width: 100%; min-height: var(--raak); }
   .lb-pijl { top: auto; bottom: 16px; margin-top: 0; width: 64px; height: 64px; }
   .lb-vorige { left: 16px; }
   .lb-volgende { right: 16px; }

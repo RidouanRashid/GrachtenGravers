@@ -84,6 +84,10 @@ try {
   </div>
 </div>
 
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titel" hidden>
+  <div class="popup-kaart"></div>
+</div>
+
 <div class="lichtbak" id="lichtbak" role="dialog" aria-modal="true" aria-label="Bron uit het archief" hidden>
   <button class="knop knop-licht sluit" type="button"><svg class="ico"><use href="#i-sluit"/></svg><span>Sluiten</span></button>
   <button class="knop knop-licht lb-pijl lb-vorige" type="button" aria-label="Vorige bron"><svg class="ico"><use href="#i-vorig"/></svg></button>

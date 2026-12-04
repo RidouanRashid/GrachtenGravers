@@ -6,6 +6,11 @@ const isPdf = (b) => /\.pdf$/i.test(b.bestand);
 const klein = (url) => url.replace('/thumb/1920x1080/', '/thumb/640x480/');
 // Kaartkleuren van hetutrechtsarchief.nl, om de beurt per punt.
 const KLEUREN = ['var(--groen)', 'var(--rood)', 'var(--blauw)', 'var(--paars)'];
+const bronnenHtml = (bronnen) => (bronnen.length ? `<h3>Uit het archief</h3><ul class="bronnen">${bronnen.map((b, i) => `<li>
+  <button type="button" data-bron="${i}" aria-label="Bekijk ${esc(b.titel)} groot">
+    ${isPdf(b) ? '<span class="pdf">PDF</span>' : `<img src="${esc(klein(b.bestand))}" alt="" loading="lazy">`}
+    <span>${esc(b.titel)}${b.jaar ? ` (${esc(b.jaar)})` : ''}</span>
+  </button></li>`).join('')}</ul>` : '');
 
 export function initPaneel(el, opBron) {
   const starttekst = el.dataset.starttekst;
@@ -50,7 +55,10 @@ export function initPaneel(el, opBron) {
   vorigeKnop.addEventListener('click', () => toonBron(huidig - 1));
   volgendeKnop.addEventListener('click', () => toonBron(huidig + 1));
   addEventListener('keydown', (e) => {
-    if (lb.hidden) return;
+    if (lb.hidden) {
+      if (e.key === 'Escape') sluitPopup();
+      return;
+    }
     if (e.key === 'Escape') sluitBron();
     if (e.key === 'ArrowLeft' && bronnen.length > 1) toonBron(huidig - 1);
     if (e.key === 'ArrowRight' && bronnen.length > 1) toonBron(huidig + 1);
@@ -96,14 +104,46 @@ export function initPaneel(el, opBron) {
       <div class="kort">${alinea(p.tekst_kort)}</div>
       ${p.tekst_lang ? `<button class="lees-meer" type="button" aria-expanded="false">Lees meer</button>
         <div class="lang" hidden>${alinea(p.tekst_lang)}</div>` : ''}
-      ${bronnen.length ? `<h3>Uit het archief</h3><ul class="bronnen">${bronnen.map((b, i) => `<li>
-        <button type="button" data-bron="${i}" aria-label="Bekijk ${esc(b.titel)} groot">
-          ${isPdf(b) ? '<span class="pdf">PDF</span>' : `<img src="${esc(klein(b.bestand))}" alt="" loading="lazy">`}
-          <span>${esc(b.titel)}${b.jaar ? ` (${esc(b.jaar)})` : ''}</span>
-        </button></li>`).join('')}</ul>` : ''}
+      ${bronnenHtml(bronnen)}
       </div>`;
     el.scrollTop = 0;
   }
+
+  // Popup bij aankomst op een punt: alle informatie in één keer, de film staat stil tot 'Verder varen'.
+  const popup = document.getElementById('popup');
+  const popupKaart = popup.querySelector('.popup-kaart');
+  let naSluiten = null;
+
+  function toonPopup(p, nr, totaal, verder) {
+    bronnen = p.bronnen;
+    naSluiten = verder;
+    popupKaart.style.setProperty('--kaartkleur', KLEUREN[nr % KLEUREN.length]);
+    popupKaart.innerHTML = `<div class="paneel-kop"><p class="label">Punt ${nr} van ${totaal}</p>
+      <h2 id="popup-titel">${esc(p.titel)}</h2></div>
+      <div class="popup-body">
+      <div class="kort">${alinea(p.tekst_kort)}</div>
+      ${p.tekst_lang ? `<div class="lang">${alinea(p.tekst_lang)}</div>` : ''}
+      ${bronnenHtml(bronnen)}
+      <button class="knop knop-verder" type="button" data-verder><span>Verder varen</span><svg class="ico"><use href="#i-volgend"/></svg></button>
+      </div>`;
+    popup.hidden = false;
+    popupKaart.scrollTop = 0;
+    popup.querySelector('[data-verder]').focus({ preventScroll: true }); // de kop moet in beeld blijven
+  }
+
+  function sluitPopup(hervat = true) {
+    if (popup.hidden) return;
+    popup.hidden = true;
+    const verder = naSluiten;
+    naSluiten = null;
+    if (hervat) verder?.();
+  }
+
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup || e.target.closest('[data-verder]')) return sluitPopup();
+    const bron = e.target.closest('[data-bron]');
+    if (bron) openBron(Number(bron.dataset.bron), bron);
+  });
 
   function toonEinde(totaal) {
     bronnen = [];
@@ -115,5 +155,5 @@ export function initPaneel(el, opBron) {
     el.scrollTop = 0;
   }
 
-  return { toon, toonEinde, sluitBron };
+  return { toon, toonEinde, toonPopup, sluitPopup, sluitBron };
 }

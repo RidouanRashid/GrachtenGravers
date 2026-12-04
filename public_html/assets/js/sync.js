@@ -48,7 +48,13 @@ export async function start() {
   }
 
   // Tikken op een punt zet alleen de tijd van de video. De lus hieronder doet de rest.
-  const naar = (p) => { video.currentTime = p.tijd_start + 0.05; };
+  let popupGevraagd = false; // na een tik op een punt ook een popup als de film stilstaat
+  const naar = (p) => {
+    video.currentTime = p.tijd_start + 0.05;
+    if (p !== vorige) return void (popupGevraagd = true);
+    video.pause(); // al bij dit punt: de lus ziet geen wissel, dus popup hier
+    paneel.toonPopup(p, punten.indexOf(p) + 1, punten.length, () => video.play().catch(() => {}));
+  };
   const paneel = initPaneel(paneelEl, () => video.pause());
   const kaart = initKaart(document.getElementById('kaart'), route, punten, naar);
   const bediening = initVideo(video, punten, naar);
@@ -65,6 +71,12 @@ export async function start() {
       kaart.markeer(p?.id);
       bediening.markeer(p?.id);
       paneel.toon(p, p ? punten.indexOf(p) + 1 : 0, punten.length);
+      // Aangekomen bij een punt (tijdens het varen of na een tik): popup met alle informatie, film wacht.
+      if (p && (popupGevraagd || !video.paused)) {
+        video.pause();
+        paneel.toonPopup(p, punten.indexOf(p) + 1, punten.length, () => video.play().catch(() => {}));
+      }
+      popupGevraagd = false;
     }
     bediening.voortgang(t);
     requestAnimationFrame(lus);
@@ -92,6 +104,7 @@ export async function start() {
       video.pause();
       video.currentTime = 0;
       paneel.sluitBron();
+      paneel.sluitPopup(false);
       video.muted = false; // volgende bezoeker begint weer met geluid
       startscherm.hidden = false;
       document.getElementById('start-knop').focus();
