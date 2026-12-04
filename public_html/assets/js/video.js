@@ -1,4 +1,6 @@
 // Videospeler zonder standaard controls: eigen knoppen en een tijdlijn met de punten.
+import { zetGeluid, startVaren, stopVaren } from './geluid.js';
+
 export function initVideo(video, punten, naar) {
   const $ = (id) => document.getElementById(id);
   const speel = $('speel');
@@ -39,13 +41,18 @@ export function initVideo(video, punten, naar) {
     video.play().catch(() => {});
   });
 
-  // Geluid aan/uit: het icoon en aria-pressed volgen video.muted.
+  // Geluid aan/uit: video.muted is de bron; knop, icoon en de geluiden van de boot volgen.
   const geluid = $('geluid');
   geluid.addEventListener('click', () => { video.muted = !video.muted; });
   video.addEventListener('volumechange', () => {
     geluid.classList.toggle('stil', video.muted);
     geluid.setAttribute('aria-pressed', String(!video.muted));
+    zetGeluid(!video.muted);
+    if (!video.muted && !video.paused) startVaren();
   });
+  // Water en motor klinken alleen terwijl de boot vaart.
+  video.addEventListener('play', startVaren);
+  video.addEventListener('pause', stopVaren);
 
   // Sneltoetsen op desktop: spatie, pijltjes en m. Alleen als er geen knop of veld de focus heeft.
   addEventListener('keydown', (e) => {

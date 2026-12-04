@@ -2,6 +2,7 @@
 import { initVideo } from './video.js';
 import { initKaart } from './kaart.js';
 import { initPaneel } from './paneel.js';
+import { bel, klik } from './geluid.js';
 
 const RUSTSTAND = 3 * 60 * 1000;
 
@@ -53,6 +54,7 @@ export async function start() {
     video.currentTime = p.tijd_start + 0.05;
     if (p !== vorige) return void (popupGevraagd = true);
     video.pause(); // al bij dit punt: de lus ziet geen wissel, dus popup hier
+    bel();
     paneel.toonPopup(p, punten.indexOf(p) + 1, punten.length, () => video.play().catch(() => {}));
   };
   const paneel = initPaneel(paneelEl, () => video.pause());
@@ -74,6 +76,7 @@ export async function start() {
       // Aangekomen bij een punt (tijdens het varen of na een tik): popup met alle informatie, film wacht.
       if (p && (popupGevraagd || !video.paused)) {
         video.pause();
+        bel();
         paneel.toonPopup(p, punten.indexOf(p) + 1, punten.length, () => video.play().catch(() => {}));
       }
       popupGevraagd = false;
@@ -129,6 +132,11 @@ export async function start() {
       document.getElementById('start-knop').focus();
     }
   }, 1000);
+
+  // Een zacht tikje bij elke knop, stip of marker: directe feedback (TO: elke tik geeft een reactie).
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, .punt-marker, .leaflet-control-zoom a')) klik();
+  }, true);
 
   // Kioskmodus: geen contextmenu.
   addEventListener('contextmenu', (e) => e.preventDefault());
