@@ -93,10 +93,17 @@ export async function start() {
     if (e.target.closest('[data-opnieuw]')) document.getElementById('opnieuw').click();
   });
 
-  // Startscherm, daarna de uitleg 'Zo werkt het', daarna vaart de boot.
+  // Startscherm: de film speelt stil op de achtergrond, zodat het scherm ook van een afstand trekt.
+  const startFilm = startscherm.querySelector('.start-film');
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)');
+  const startFilmAan = (aan) => { if (aan && !rustig.matches) startFilm.play().catch(() => {}); else startFilm.pause(); };
+  startFilmAan(true);
+
+  // Daarna de uitleg 'Zo werkt het', daarna vaart de boot.
   const intro = document.getElementById('intro');
   startscherm.addEventListener('click', () => {
     startscherm.hidden = true;
+    startFilmAan(false);
     intro.hidden = false;
     document.getElementById('intro-knop').focus({ preventScroll: true });
   });
@@ -129,6 +136,7 @@ export async function start() {
       intro.hidden = true;
       video.muted = false; // volgende bezoeker begint weer met geluid
       startscherm.hidden = false;
+      startFilmAan(true);
       document.getElementById('start-knop').focus();
     }
   }, 1000);

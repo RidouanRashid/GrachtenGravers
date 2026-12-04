@@ -73,6 +73,8 @@ try {
 
 <div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="start-titel"
      style="background-image: url('<?= e($startbeeld) ?>')">
+  <video class="start-film" src="<?= e(($inst['video_url'] ?? '') . '#t=20') ?>" muted loop playsinline preload="auto"
+         aria-hidden="true" tabindex="-1"></video>
   <div class="logo" role="img" aria-label="Het Utrechts Archief">
     <span><b>HET</b>//////////</span><span><b>UTRECHTS</b></span><span><b>ARCHIEF</b>//</span><span>///////////////</span><span>///////////////</span>
   </div>
