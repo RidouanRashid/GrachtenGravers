@@ -260,7 +260,7 @@ h1, h2, h3 { font-weight: 500; }
   display: flex;
   align-items: flex-end;
   padding: 6vw;
-  background: var(--startbeeld) center / cover, var(--groen);
+  background: var(--groen) center / cover no-repeat; /* het beeld zelf staat inline in index.php, relatief aan de pagina */
   cursor: pointer;
 }
 .start .logo { position: absolute; top: 0; right: 6vw; padding: 16px 18px; font-size: 18px; }
@@ -290,6 +290,16 @@ h1, h2, h3 { font-weight: 500; }
 .lichtbak figcaption { display: flex; flex-direction: column; gap: 6px; max-width: 1100px; text-align: center; }
 .lichtbak figcaption strong { font-weight: 500; }
 .lichtbak figcaption small { font-size: 18px; color: #ccc; }
+
+/* ---- Animaties: nieuw punt schuift in, actieve marker pulseert ---- */
+@keyframes inschuiven { from { opacity: 0; transform: translateY(16px); } }
+@keyframes puls { 0% { box-shadow: 0 0 0 0 rgb(215 47 25 / .55); } 70%, 100% { box-shadow: 0 0 0 18px rgb(215 47 25 / 0); } }
+.paneel-kop { animation: inschuiven .35s ease-out both; }
+.paneel-body { animation: inschuiven .35s .08s ease-out both; }
+.punt-marker.actief span { animation: puls 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 
 /* ---- Groot touchscherm (digibord): geen knijpzoom op de pagina ---- */
 @media (min-width: 1025px) and (pointer: coarse) {

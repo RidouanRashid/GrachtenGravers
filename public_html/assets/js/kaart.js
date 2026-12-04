@@ -17,6 +17,7 @@ export function initKaart(el, route, punten, opTik) {
 
   const lijn = route.map((r) => [r.lat, r.lng]);
   if (lijn.length) L.polyline(lijn, { color: '#247065', weight: 5, opacity: 0.7, dashArray: '1 10', lineCap: 'round' }).addTo(map);
+  const gevaren = L.polyline([], { color: '#d72f19', weight: 6, opacity: 0.9, interactive: false }).addTo(map);
   map.setView(lijn[0] ?? [52.0904, 5.1204], 18);
 
   const markers = new Map();
@@ -41,11 +42,13 @@ export function initKaart(el, route, punten, opTik) {
   map.on('dragstart', () => { volgVanaf = Date.now() + 8000; });
 
   return {
-    zetBoot(pos) {
+    zetBoot(pos, t) {
       const sleutel = pos.join();
       if (sleutel !== laatste) {
         laatste = sleutel;
         boot.setLatLng(pos);
+        // Afgelegde stuk: alle ijkpunten tot nu, plus waar de boot nu is.
+        gevaren.setLatLngs([...route.filter((r) => r.tijd < t).map((r) => [r.lat, r.lng]), pos]);
       }
       // Marge van ~1 meter, zodat een stilstaande boot de kaart niet elke frame opnieuw tekent.
       if (Date.now() > volgVanaf && !map.getCenter().equals(pos, 1e-5)) map.panTo(pos, { animate: false });

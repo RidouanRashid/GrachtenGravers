@@ -79,5 +79,15 @@ export function initPaneel(el, opBron) {
     el.scrollTop = 0;
   }
 
-  return { toon, sluitBron };
+  function toonEinde(totaal) {
+    bronnen = [];
+    el.style.setProperty('--kaartkleur', 'var(--rood)');
+    el.innerHTML = `<div class="paneel-kop"><p class="label">Aangekomen</p>
+      <h2>Einde van de tocht</h2></div>
+      <div class="paneel-body"><p>Je hebt ${totaal} plekken langs de Oudegracht gezien, zoals ze er in 1929 uitzagen.</p>
+      <button class="knop knop-verder" type="button" data-opnieuw><span>Nog een keer varen</span><svg class="ico"><use href="#i-volgend"/></svg></button></div>`;
+    el.scrollTop = 0;
+  }
+
+  return { toon, toonEinde, sluitBron };
 }

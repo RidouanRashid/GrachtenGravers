@@ -1,18 +1,18 @@
 <?php
 require __DIR__ . '/../includes/db.php';
 
+// Startbeeld: een still uit de film (media/startbeeld.jpg); zonder dat bestand de eerste archieffoto langs de route.
+$startbeeld = is_file(__DIR__ . '/media/startbeeld.jpg') ? 'media/startbeeld.jpg' : '';
 try {
     $pdo = db('api');
     $inst = $pdo->query('SELECT sleutel, waarde FROM instellingen')->fetchAll(PDO::FETCH_KEY_PAIR);
-    // Startbeeld: de eerste bron langs de route, tot HUA een still uit de film levert.
-    $startbeeld = $pdo->query(
+    $startbeeld = $startbeeld ?: ($pdo->query(
         "SELECT b.bestand FROM bronnen b JOIN punten p ON p.id = b.punt_id
          WHERE p.zichtbaar = 1 AND b.type <> 'document' ORDER BY p.volgorde, b.volgorde LIMIT 1"
-    )->fetchColumn() ?: '';
+    )->fetchColumn() ?: '');
 } catch (PDOException $fout) {
     error_log((string) $fout);
     $inst = [];
-    $startbeeld = '';
 }
 ?><!doctype html>
 <html lang="nl">
@@ -21,6 +21,7 @@ try {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Vaar mee door de Oudegracht van 1929, met bronnen uit Het Utrechts Archief.">
 <title>Ontmoet de Oudegracht · Het Utrechts Archief</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23d72f19'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -68,7 +69,7 @@ try {
 </main>
 
 <div class="start" id="start" role="dialog" aria-modal="true" aria-labelledby="start-titel"
-     style="--startbeeld: url('<?= e($startbeeld) ?>')">
+     style="background-image: url('<?= e($startbeeld) ?>')">
   <div class="logo" role="img" aria-label="Het Utrechts Archief">
     <span><b>HET</b>//////////</span><span><b>UTRECHTS</b></span><span><b>ARCHIEF</b>//</span><span>///////////////</span><span>///////////////</span>
   </div>

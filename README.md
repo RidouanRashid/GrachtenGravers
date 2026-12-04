@@ -37,7 +37,9 @@ In de Docker amp-stack (`~/Sites/localhost` = `/var/www/html`, database-host `my
 ## Digibord
 
 Start Chrome in kioskmodus: `chrome --kiosk --noerrdialogs --disable-pinch --overscroll-history-navigation=0 https://…/`
-Na een update van de code: herstart de browser, zodat oude CSS en JavaScript niet uit de cache komen.
+CSS en JavaScript worden bij elk laden gecontroleerd (`Cache-Control: no-cache` in `.htaccess`), dus na een update is herladen genoeg.
+
+Het startbeeld is een still uit de film: `public_html/media/startbeeld.jpg`. Een ander beeld kiezen, bijvoorbeeld op 32 s: `ffmpeg -ss 32 -i public_html/media/oudegracht-film.mp4 -frames:v 1 -q:v 3 public_html/media/startbeeld.jpg`
 
 ## Nog te doen met HUA
 

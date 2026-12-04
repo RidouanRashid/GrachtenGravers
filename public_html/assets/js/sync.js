@@ -54,12 +54,13 @@ export async function start() {
   const bediening = initVideo(video, punten, naar);
 
   let vorige;
+  let einde = false; // aan het einde blijft de slotkaart staan tot iemand terugspringt
   (function lus() {
     const t = video.currentTime;
     const pos = positieOp(route, t);
-    if (pos) kaart.zetBoot(pos);
+    if (pos) kaart.zetBoot(pos, t);
     const p = actiefPunt(punten, t);
-    if (p !== vorige) {
+    if (p !== vorige && !einde) {
       vorige = p;
       kaart.markeer(p?.id);
       bediening.markeer(p?.id);
@@ -68,6 +69,14 @@ export async function start() {
     bediening.voortgang(t);
     requestAnimationFrame(lus);
   })();
+
+  // Einde van de film: slotkaart met 'Nog een keer varen'
+  video.addEventListener('ended', () => { einde = true; paneel.toonEinde(punten.length); });
+  // Na het einde terugspringen: de slotkaart weg, het paneel volgt weer de film.
+  video.addEventListener('seeking', () => { if (einde) { einde = false; vorige = undefined; } });
+  paneelEl.addEventListener('click', (e) => {
+    if (e.target.closest('[data-opnieuw]')) document.getElementById('opnieuw').click();
+  });
 
   // Startscherm
   const verberg = () => { startscherm.hidden = true; video.play().catch(() => {}); };
