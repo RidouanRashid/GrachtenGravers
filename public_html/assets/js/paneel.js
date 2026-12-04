@@ -1,0 +1,83 @@
+// Infopaneel bij het actieve punt, en de lichtbak om een bron groot te bekijken.
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const alinea = (tekst) => String(tekst ?? '').split(/\n\s*\n/).map((a) => `<p>${esc(a.trim())}</p>`).join('');
+const isPdf = (b) => /\.pdf$/i.test(b.bestand);
+// shortcut: kleine versie werkt alleen voor archiefbeelden van images.memorix.nl; eigen uploads tonen we op ware grootte.
+const klein = (url) => url.replace('/thumb/1920x1080/', '/thumb/640x480/');
+// Kaartkleuren van hetutrechtsarchief.nl, om de beurt per punt.
+const KLEUREN = ['var(--groen)', 'var(--rood)', 'var(--blauw)', 'var(--paars)'];
+
+export function initPaneel(el, opBron) {
+  const starttekst = el.dataset.starttekst;
+  const lb = document.getElementById('lichtbak');
+  const lbMedia = lb.querySelector('.lb-media');
+  const lbTekst = lb.querySelector('figcaption');
+  const sluitKnop = lb.querySelector('.sluit');
+  let bronnen = [];
+  let terug = null;
+
+  function openBron(b, knop) {
+    opBron();
+    terug = knop;
+    lbMedia.innerHTML = isPdf(b)
+      ? `<iframe src="${esc(b.bestand)}" title="${esc(b.titel)}"></iframe>`
+      : `<img src="${esc(b.bestand)}" alt="${esc(b.titel)}">`;
+    lbTekst.innerHTML = `<strong>${esc(b.titel)}${b.jaar ? ` (${esc(b.jaar)})` : ''}</strong>
+      ${b.bijschrift ? `<span>${esc(b.bijschrift)}</span>` : ''}
+      <small>Het Utrechts Archief${b.archiefnummer ? ` · archiefnummer ${esc(b.archiefnummer)}` : ''}</small>`;
+    lb.hidden = false;
+    sluitKnop.focus();
+  }
+
+  function sluitBron() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    lbMedia.replaceChildren();
+    terug?.focus();
+  }
+
+  sluitKnop.addEventListener('click', sluitBron);
+  lb.addEventListener('click', (e) => { if (e.target === lb) sluitBron(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') sluitBron(); });
+
+  el.addEventListener('click', (e) => {
+    const meer = e.target.closest('.lees-meer');
+    if (meer) {
+      const lang = el.querySelector('.lang');
+      lang.hidden = !lang.hidden;
+      meer.setAttribute('aria-expanded', String(!lang.hidden));
+      meer.textContent = lang.hidden ? 'Lees meer' : 'Lees minder';
+      return;
+    }
+    const bron = e.target.closest('[data-bron]');
+    if (bron) openBron(bronnen[bron.dataset.bron], bron);
+  });
+
+  function toon(p, nr, totaal) {
+    el.style.setProperty('--kaartkleur', KLEUREN[nr % KLEUREN.length]);
+    if (!p) {
+      bronnen = [];
+      el.innerHTML = `<div class="paneel-kop"><p class="label">Welkom aan boord</p>
+        <h2>Vaar mee door de Oudegracht</h2></div>
+        <div class="paneel-body"><div class="kort">${alinea(starttekst)}</div>
+        <p class="hint">Tik op een nummer op de kaart of de tijdlijn om erheen te varen ›</p></div>`;
+      return;
+    }
+    bronnen = p.bronnen;
+    el.innerHTML = `<div class="paneel-kop"><p class="label">Punt ${nr} van ${totaal}</p>
+      <h2>${esc(p.titel)}</h2></div>
+      <div class="paneel-body">
+      <div class="kort">${alinea(p.tekst_kort)}</div>
+      ${p.tekst_lang ? `<button class="lees-meer" type="button" aria-expanded="false">Lees meer</button>
+        <div class="lang" hidden>${alinea(p.tekst_lang)}</div>` : ''}
+      ${bronnen.length ? `<h3>Uit het archief</h3><ul class="bronnen">${bronnen.map((b, i) => `<li>
+        <button type="button" data-bron="${i}" aria-label="Bekijk ${esc(b.titel)} groot">
+          ${isPdf(b) ? '<span class="pdf">PDF</span>' : `<img src="${esc(klein(b.bestand))}" alt="" loading="lazy">`}
+          <span>${esc(b.titel)}${b.jaar ? ` (${esc(b.jaar)})` : ''}</span>
+        </button></li>`).join('')}</ul>` : ''}
+      </div>`;
+    el.scrollTop = 0;
+  }
+
+  return { toon, sluitBron };
+}

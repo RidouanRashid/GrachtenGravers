@@ -1,0 +1,57 @@
+// Leaflet-kaart met de route, de boot en de punten.
+const BOOT = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#494370" stroke="#fff" stroke-width="3"/>
+<path d="M11 27h26l-4 8H15z" fill="#fff"/><path d="M23 10v15H13z" fill="#d72f19"/><path d="M25 13v12h9z" fill="#fff"/></svg>`;
+
+export function initKaart(el, route, punten, opTik) {
+  const L = window.L;
+  // Alleen tikken en slepen: geen knijpen, dubbeltik of scrollwiel. Zoomen met de knoppen.
+  const map = L.map(el, {
+    zoomControl: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false,
+  });
+  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Inzoomen', zoomOutTitle: 'Uitzoomen' }).addTo(map);
+  map.attributionControl.setPrefix(false); // geen links: in kioskmodus kun je niet terug naar de site
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '© OpenStreetMap-bijdragers',
+    referrerPolicy: 'strict-origin-when-cross-origin', // OSM eist een Referer, ook als de server een strengere policy zet
+  }).addTo(map);
+
+  const lijn = route.map((r) => [r.lat, r.lng]);
+  if (lijn.length) L.polyline(lijn, { color: '#247065', weight: 5, opacity: 0.7, dashArray: '1 10', lineCap: 'round' }).addTo(map);
+  map.setView(lijn[0] ?? [52.0904, 5.1204], 18);
+
+  const markers = new Map();
+  punten.forEach((p, i) => {
+    const m = L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: 'punt-marker', html: `<span>${i + 1}</span>`, iconSize: [64, 64] }),
+      title: p.titel, alt: p.titel, riseOnHover: false,
+    }).addTo(map);
+    m.on('click', () => opTik(p));
+    m.getElement()?.setAttribute('aria-label', `Vaar naar ${p.titel}`);
+    markers.set(p.id, m);
+  });
+
+  const boot = L.marker(lijn[0] ?? map.getCenter(), {
+    icon: L.divIcon({ className: 'boot', html: BOOT, iconSize: [52, 52] }),
+    interactive: false, keyboard: false, zIndexOffset: 1000,
+  }).addTo(map);
+
+  // De kaart volgt de boot, behalve kort nadat iemand de kaart zelf versleept.
+  let volgVanaf = 0;
+  let laatste = '';
+  map.on('dragstart', () => { volgVanaf = Date.now() + 8000; });
+
+  return {
+    zetBoot(pos) {
+      const sleutel = pos.join();
+      if (sleutel !== laatste) {
+        laatste = sleutel;
+        boot.setLatLng(pos);
+      }
+      // Marge van ~1 meter, zodat een stilstaande boot de kaart niet elke frame opnieuw tekent.
+      if (Date.now() > volgVanaf && !map.getCenter().equals(pos, 1e-5)) map.panTo(pos, { animate: false });
+    },
+    markeer(id) {
+      markers.forEach((m, k) => m.getElement()?.classList.toggle('actief', k === id));
+    },
+  };
+}

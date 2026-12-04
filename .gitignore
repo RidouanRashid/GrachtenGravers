@@ -1,0 +1,9 @@
+# Wachtwoorden: nooit in git (zie includes/config.example.php)
+includes/config.php
+database/seed-lokaal.sql
+
+# Bestanden die beheerders via het CMS uploaden
+public_html/uploads/*
+!public_html/uploads/.htaccess
+
+.DS_Store

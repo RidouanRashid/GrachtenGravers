@@ -1,0 +1,9 @@
+# Uploadmap: alleen beelden en pdf's serveren, nooit PHP of scripts uitvoeren.
+Require all denied
+<FilesMatch "\.(jpe?g|png|webp|pdf)$">
+  Require all granted
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+Options -ExecCGI -Indexes

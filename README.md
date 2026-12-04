@@ -1,28 +1,47 @@
 # GrachtenGravers
 Officiële repo van Jelle Romijn en Ridouan Rashid voor de opdracht 6.1 - Module - Het Utrechts Archief (2026-2027).
 
-## Projectprototype
-Dit project bevat een werkende prototype-webapplicatie voor de tentoonstelling "Ontmoet de Oudegracht". De ervaring combineert een historische video met een interactieve kaart en locatiegebonden informatie voor gebruik op een groot touchscreen.
+## Ontmoet de Oudegracht
 
-## Starten
-1. Open de map in een lokale PHP-omgeving.
-2. Start bijvoorbeeld een lokale server vanuit deze map:
-   php -S 127.0.0.1:8000
-3. Open in de browser:
-   http://127.0.0.1:8000/
-4. Voor het minimal CMS-beheer van routepunten:
-   http://127.0.0.1:8000/admin.php
+Informatieve site voor Het Utrechts Archief: de film uit 1929 met een kaart die meevaart, informatie per punt en bronnen uit het archief. PHP 8 + MySQL 8, vanilla JavaScript, Leaflet. Zie het Technisch Ontwerp in `docs/` voor de achtergrond.
 
-## Functionaliteit
-- Video speelt naast een interactieve kaart af
-- Kaartmarkeringen volgen de route langs de Oudegracht
-- Klikken op een punt springt naar het bijbehorende moment in de video
-- Responsive layout met touchvriendelijke bediening
-- Optie voor een 3D/gedraaide kaartweergave als extra visuele ervaring
-- Minimal CMS om routepunten en teksten te beheren via data/locations.json
+```
+public_html/      webroot: index.php, api/, admin/ (CMS), assets/, media/, uploads/
+includes/         buiten de webroot: config.php, db.php, auth.php, functies.php, layout.php
+database/         schema.sql, gebruikers.sql, seed.sql (inhoud HUA)
+tools/            maak_beheerder.php, backup.sh
+tests/            node tests/sync.test.mjs
+docs/             technisch ontwerp, plan van aanpak, bronmateriaal en huisstijl van HUA
+```
 
-## Data-opslag
-De routepunten worden opgeslagen in [data/locations.json](./data/locations.json). Het project is zo opgebouwd dat de inhoud vanuit een eenvoudig beheerscherm kan worden aangepast zonder de frontend te wijzigen.
+## Lokaal
 
-## Opmerking
-De briefing noemt het historische bronmateriaal en de route van de Gaardbrug tot de Bezembrug. Door de beperkte beschikbaarheid van originele media in deze repo is hiervoor een prototypische demonstratie met een lokale route- en kaartervaring opgezet, die direct kan worden uitgebreid met de echte film en archiefbronnen van Het Utrechts Archief.
+1. Kopieer `includes/config.example.php` naar `includes/config.php` en vul de databasegegevens in. `config.php` staat bewust niet in git.
+2. Maak de database aan en importeer `database/schema.sql`, `database/gebruikers.sql` en `database/seed.sql`.
+3. Maak een beheerder met `php tools/maak_beheerder.php "Naam" email@voorbeeld.nl`.
+
+In de Docker amp-stack (`~/Sites/localhost` = `/var/www/html`, database-host `mysql_db`):
+
+- Site: http://localhost/utrechtarchief/public_html/
+- CMS: http://localhost/utrechtarchief/public_html/admin/
+
+## Live zetten
+
+1. Upload `public_html/` naar de webroot en `includes/` één map hoger (naast `public_html`).
+2. Maak de database aan en importeer `database/schema.sql` en daarna `database/seed.sql`.
+3. Zet de wachtwoorden in `database/gebruikers.sql` en voer het uit. Kopieer `includes/config.example.php` naar `includes/config.php` en zet dezelfde gegevens erin, met `'debug' => false`.
+4. Maak een beheerder: `php tools/maak_beheerder.php "Naam" naam@hetutrechtsarchief.nl`
+5. Zet de film in `public_html/media/` en vul het pad en de lengte in bij CMS > Instellingen.
+6. Plan `tools/backup.sh` wekelijks in via cron.
+
+## Digibord
+
+Start Chrome in kioskmodus: `chrome --kiosk --noerrdialogs --disable-pinch --overscroll-history-navigation=0 https://…/`
+Na een update van de code: herstart de browser, zodat oude CSS en JavaScript niet uit de cache komen.
+
+## Nog te doen met HUA
+
+- De film (Polygoon, 1929) staat in `media/oudegracht-film.mp4`: 182,8 s, 768×576, H.264 met AAC-geluid, dus ook voor Safari. Vraag HUA om een versie in hogere resolutie voor het digibord. Een nieuwe versie omzetten: `ffmpeg -i bron.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -g 25 -c:a aac -b:a 128k -movflags +faststart oudegracht-film.mp4` (`-g 25` houdt het springen over de tijdlijn vlot).
+- De route volgt de momenten waarop de boot onder een brug vaart: Hamburgerbrug 7 s, Gaardbrug 57 s, Maartensbrug 107 s, Kalisbrug 130 s, Stadhuisbrug vanaf 156 s. De begin- en eindtijden van de punten daartussen zijn een redelijke indeling; laat HUA ze nalopen.
+- Bij Café De Postillon en Lijnmarkt / Lichte Gaard stond geen tekst in het bronmateriaal. Die teksten zijn geschreven op basis van de bijschriften in het archief: laat HUA ze nalezen.
+- De archiefbeelden komen rechtstreeks van images.memorix.nl. Zonder internet op het digibord: download ze en upload ze in het CMS.

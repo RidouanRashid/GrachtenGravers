@@ -1,0 +1,93 @@
+// De tijd van de video is de enige bron van waarheid. Kaart, boot en paneel volgen video.currentTime.
+import { initVideo } from './video.js';
+import { initKaart } from './kaart.js';
+import { initPaneel } from './paneel.js';
+
+const RUSTSTAND = 3 * 60 * 1000;
+
+/** Positie van de boot op tijd t: lineaire interpolatie tussen de twee ijkpunten rond t. */
+export function positieOp(route, t) {
+  if (!route.length) return null;
+  if (t <= route[0].tijd) return [route[0].lat, route[0].lng];
+  for (let i = 1; i < route.length; i++) {
+    const b = route[i];
+    if (t <= b.tijd) {
+      const a = route[i - 1];
+      const f = (t - a.tijd) / (b.tijd - a.tijd || 1);
+      return [a.lat + f * (b.lat - a.lat), a.lng + f * (b.lng - a.lng)];
+    }
+  }
+  const z = route[route.length - 1];
+  return [z.lat, z.lng];
+}
+
+/** Het punt waarvan tijd_start <= t < tijd_eind, of null. */
+export function actiefPunt(punten, t) {
+  return punten.find((p) => t >= p.tijd_start && t < p.tijd_eind) ?? null;
+}
+
+async function haal(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
+export async function start() {
+  const video = document.getElementById('video');
+  const startscherm = document.getElementById('start');
+  const paneelEl = document.getElementById('paneel');
+
+  let punten, route;
+  try {
+    [punten, route] = await Promise.all([haal('api/punten.php'), haal('api/route.php')]);
+  } catch (fout) {
+    console.error(fout);
+    paneelEl.innerHTML = '<h2>Even geduld</h2><p class="kort">De gegevens konden niet worden geladen. We proberen het zo opnieuw.</p>';
+    setTimeout(() => location.reload(), 15000); // kiosk: vanzelf herstellen na een netwerkhapering
+    return;
+  }
+
+  // Tikken op een punt zet alleen de tijd van de video. De lus hieronder doet de rest.
+  const naar = (p) => { video.currentTime = p.tijd_start + 0.05; };
+  const paneel = initPaneel(paneelEl, () => video.pause());
+  const kaart = initKaart(document.getElementById('kaart'), route, punten, naar);
+  const bediening = initVideo(video, punten, naar);
+
+  let vorige;
+  (function lus() {
+    const t = video.currentTime;
+    const pos = positieOp(route, t);
+    if (pos) kaart.zetBoot(pos);
+    const p = actiefPunt(punten, t);
+    if (p !== vorige) {
+      vorige = p;
+      kaart.markeer(p?.id);
+      bediening.markeer(p?.id);
+      paneel.toon(p, p ? punten.indexOf(p) + 1 : 0, punten.length);
+    }
+    bediening.voortgang(t);
+    requestAnimationFrame(lus);
+  })();
+
+  // Startscherm
+  const verberg = () => { startscherm.hidden = true; video.play().catch(() => {}); };
+  startscherm.addEventListener('click', verberg);
+  document.getElementById('start-knop').focus();
+
+  // Ruststand: 3 minuten geen aanraking en de film staat stil, dan terug naar het startscherm.
+  let laatst = Date.now();
+  for (const soort of ['pointerdown', 'keydown']) addEventListener(soort, () => { laatst = Date.now(); }, true);
+  setInterval(() => {
+    if (!video.paused) laatst = Date.now();
+    if (startscherm.hidden && Date.now() - laatst > RUSTSTAND) {
+      video.pause();
+      video.currentTime = 0;
+      paneel.sluitBron();
+      startscherm.hidden = false;
+      document.getElementById('start-knop').focus();
+    }
+  }, 1000);
+
+  // Kioskmodus: geen contextmenu.
+  addEventListener('contextmenu', (e) => e.preventDefault());
+}

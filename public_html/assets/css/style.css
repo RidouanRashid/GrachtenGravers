@@ -1,0 +1,330 @@
+/* Ontmoet de Oudegracht · in de stijl van hetutrechtsarchief.nl */
+:root {
+  --rood: #d72f19;
+  --rood-donker: #b02614;
+  --groen: #247065;
+  --groen-donker: #1b564e;
+  --blauw: #455cc7;
+  --paars: #494370;
+  --achtergrond: #f6f6f6;
+  --lijn: #d9d9d9;
+  --tekstkleur: #333;
+  --wit: #fff;
+  /* Akzidenz-Grotesk Next laadt HUA via Adobe Fonts; zonder die kit valt hij terug op Helvetica/Arial. */
+  --font: "akzidenz-grotesk-next", "Akzidenz-Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --tekst: 24px;
+  --titel: 36px;
+  --ruimte: 16px;
+  --raak: 64px; /* minimale touchdoelen */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font: var(--tekst)/1.45 var(--font);
+  color: var(--tekstkleur);
+  background: var(--achtergrond);
+  /* Kioskmodus: geen tekstselectie of lang-indrukken-menu */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; }
+img { max-width: 100%; }
+h1, h2, h3 { font-weight: 500; }
+[hidden] { display: none !important; }
+
+/* ---- Knoppen: rechthoekig zoals op hetutrechtsarchief.nl, met een onderrand die inzakt bij tikken ---- */
+.knop {
+  --rand: var(--rood-donker);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: var(--raak);
+  min-height: var(--raak);
+  padding: 0 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rood);
+  color: var(--wit);
+  font-weight: 500;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  box-shadow: inset 0 -5px 0 var(--rand);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s, box-shadow .08s, background-color .15s, color .15s;
+}
+.knop .ico { width: 1.1em; height: 1.1em; flex: none; transition: transform .15s; }
+.knop:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 var(--rand); }
+.knop-licht { --rand: var(--groen); background: var(--wit); color: var(--groen); box-shadow: inset 0 0 0 2px var(--groen), inset 0 -5px 0 var(--rand); }
+.knop-licht:active { background: var(--groen); color: var(--wit); box-shadow: inset 0 0 0 2px var(--groen); }
+/* Pijltjes bewegen mee: vooruit naar rechts, terug naar links */
+.knop-verder:active .ico { transform: translateX(4px); }
+.knop-terug:active .ico { transform: translateX(-4px); }
+#opnieuw:active .ico { transform: rotate(-90deg); }
+/* Afspeelknop: icoon wisselt tussen afspelen en pauze */
+.knop-speel .ico-pauze, .knop-speel.speelt .ico-play { display: none; }
+.knop-speel.speelt .ico-pauze { display: block; }
+@media (hover: hover) {
+  .knop:hover { background: var(--rood-donker); }
+  .knop-licht:hover { background: #eaf3f1; }
+  .knop-verder:hover .ico { transform: translateX(4px); }
+  .knop-terug:hover .ico { transform: translateX(-4px); }
+}
+:focus-visible { outline: 4px solid var(--blauw); outline-offset: 3px; }
+
+/* ---- Kop: wit, titel links, rood logoblok rechts ---- */
+.kop {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-left: 24px;
+  background: var(--wit);
+}
+.kop h1 { margin: 0; font-size: var(--titel); flex: 1; }
+.kop .knop { white-space: nowrap; }
+.logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 14px;
+  background: var(--rood);
+  color: var(--wit);
+  font-size: 12px;
+  line-height: 1.2;
+  font-style: italic;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.kop .logo { align-self: stretch; margin-right: 24px; }
+.logo b { font-weight: 500; margin-right: .15em; }
+
+/* ---- Scherm: video links, kaart rechtsboven, paneel rechtsonder ---- */
+.scherm {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas: "film kaart" "film paneel";
+  gap: var(--ruimte) 24px;
+  padding: 24px;
+  flex: 1;
+  min-height: 0;
+}
+.film { grid-area: film; display: flex; flex-direction: column; gap: var(--ruimte); min-height: 0; }
+.kaart { grid-area: kaart; min-height: 260px; background: var(--wit); }
+.paneel { grid-area: paneel; overflow-y: auto; overscroll-behavior: contain; background: var(--wit); }
+
+.video-vlak { flex: 1; min-height: 0; background: #000; }
+.video-vlak video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.bediening { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: var(--ruimte); }
+.bediening .knop { min-height: 88px; padding: 0 16px; }
+.knop-speel { font-size: 1.15em; }
+
+/* ---- Tijdlijn ---- */
+.tijdlijn { position: relative; height: var(--raak); margin: 0 32px; }
+.spoor { position: absolute; inset: 0; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+.balk { width: 100%; height: 8px; background: var(--lijn); overflow: hidden; }
+.voortgang { width: 0; height: 100%; background: var(--rood); }
+.stippen { position: absolute; inset: 0; pointer-events: none; }
+.stip {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  width: var(--raak);
+  height: var(--raak);
+  margin-left: calc(var(--raak) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--groen);
+  font-size: 18px;
+  font-weight: 500;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stip::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: -1;
+  background: var(--wit);
+  border: 3px solid var(--groen);
+}
+.stip.actief { color: var(--wit); }
+.stip.actief::before { inset: 8px; background: var(--rood); border-color: var(--rood); }
+.stip:active::before { background: var(--groen); }
+
+/* ---- Kaart ---- */
+.leaflet-container { font: inherit; background: var(--achtergrond); }
+.leaflet-tile-pane { filter: grayscale(.45) contrast(.95); }
+.leaflet-bar, .leaflet-bar a { border-radius: 0 !important; }
+.leaflet-touch .leaflet-bar { border: 0; box-shadow: 0 1px 4px rgb(0 0 0 / .25); }
+.leaflet-control-zoom a {
+  width: var(--raak) !important;
+  height: var(--raak) !important;
+  line-height: var(--raak) !important;
+  font-size: 36px !important;
+  color: var(--groen) !important;
+  transition: background-color .15s, color .15s;
+}
+.leaflet-control-zoom a:active { background: var(--groen) !important; color: var(--wit) !important; }
+.leaflet-control-attribution { font-size: 12px; }
+.punt-marker { display: grid; place-items: center; }
+.punt-marker span {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--wit);
+  border: 3px solid var(--groen);
+  color: var(--groen);
+  font-weight: 500;
+  font-size: 22px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .25);
+  transition: transform .15s;
+}
+.punt-marker.actief span { background: var(--rood); border-color: var(--rood); color: var(--wit); transform: scale(1.2); }
+.punt-marker:active span { transform: scale(.9); }
+.boot svg { width: 52px; height: 52px; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .35)); }
+
+/* ---- Paneel: gekleurde kop zoals de kaarten op hetutrechtsarchief.nl ---- */
+.paneel-kop { padding: 20px 24px 24px; background: var(--kaartkleur, var(--groen)); color: var(--wit); }
+.paneel-kop .label { margin: 0 0 6px; font-size: 18px; }
+.paneel-kop h2 { margin: 0; font-size: var(--titel); line-height: 1.15; }
+.paneel-body { padding: 20px 24px 24px; }
+.paneel-body p { margin: 0 0 12px; }
+.paneel .hint { color: var(--groen); font-weight: 500; }
+.paneel .lang { margin-top: 8px; padding-left: 16px; border-left: 4px solid var(--kaartkleur, var(--groen)); }
+.lees-meer {
+  min-height: var(--raak);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--groen);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lees-meer::after { content: "›"; display: inline-block; margin-left: 10px; font-size: 1.3em; line-height: 0; transition: transform .15s; }
+.lees-meer[aria-expanded="true"]::after { transform: rotate(90deg); }
+.lees-meer:active { color: var(--groen-donker); }
+.paneel h3 {
+  display: block;
+  width: fit-content;
+  margin: 20px 0 12px;
+  padding: 5px 10px;
+  background: var(--rood);
+  color: var(--wit);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.bronnen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--ruimte); }
+.bronnen button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bronnen img, .bronnen .pdf {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--lijn);
+  transition: transform .08s;
+}
+.bronnen .pdf { display: grid; place-items: center; font-weight: 500; }
+.bronnen button:active img { transform: scale(.95); outline: 4px solid var(--rood); }
+
+/* ---- Startscherm: foto met een gekleurd blok erover ---- */
+.start {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  padding: 6vw;
+  background: var(--startbeeld) center / cover, var(--groen);
+  cursor: pointer;
+}
+.start .logo { position: absolute; top: 0; right: 6vw; padding: 16px 18px; font-size: 18px; }
+.start-kaart { max-width: 860px; padding: 40px 48px 48px; background: rgb(36 112 101 / .95); color: var(--wit); }
+.start .tag { display: inline-block; margin: 0 0 20px; padding: 5px 12px; background: var(--rood); font-size: 20px; }
+.start h2 { margin: 0 0 20px; font-size: clamp(48px, 6vw, 96px); line-height: 1.05; }
+.start p { margin: 0 0 32px; font-size: clamp(22px, 2vw, 32px); }
+.start .knop { min-height: 96px; padding: 0 40px; font-size: clamp(26px, 2.4vw, 40px); }
+
+/* ---- Lichtbak ---- */
+.lichtbak {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 48px 32px;
+  background: rgb(51 51 51 / .97);
+  color: var(--wit);
+}
+.lichtbak .sluit { position: absolute; top: 16px; right: 24px; }
+.lichtbak figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; max-height: 100%; max-width: 1400px; }
+.lb-media { min-height: 0; display: flex; justify-content: center; }
+.lb-media img { max-height: calc(100vh - 300px); object-fit: contain; }
+.lb-media iframe { width: min(1100px, 90vw); height: calc(100vh - 300px); border: 0; background: var(--wit); }
+.lichtbak figcaption { display: flex; flex-direction: column; gap: 6px; max-width: 1100px; text-align: center; }
+.lichtbak figcaption strong { font-weight: 500; }
+.lichtbak figcaption small { font-size: 18px; color: #ccc; }
+
+/* ---- Groot touchscherm (digibord): geen knijpzoom op de pagina ---- */
+@media (min-width: 1025px) and (pointer: coarse) {
+  body { touch-action: pan-x pan-y; }
+}
+
+/* ---- Tablet staand: video boven, kaart en paneel eronder naast elkaar ---- */
+@media (max-width: 1024px) {
+  :root { --tekst: 20px; --titel: 30px; }
+  html, body { height: auto; }
+  .scherm {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 420px;
+    grid-template-areas: "film film" "kaart paneel";
+    padding: var(--ruimte);
+  }
+  .video-vlak { flex: none; aspect-ratio: 16 / 9; }
+}
+
+/* ---- Smartphone: alles onder elkaar ---- */
+@media (max-width: 768px) {
+  :root { --tekst: 18px; --titel: 26px; --ruimte: 12px; }
+  .kop { padding-left: 16px; gap: 12px; }
+  .kop .logo { margin-right: 0; font-size: 8px; padding: 8px 10px; }
+  .kop .knop { padding: 0 14px; }
+  .scherm { grid-template-columns: 1fr; grid-template-rows: auto 320px auto; grid-template-areas: "film" "kaart" "paneel"; }
+  .bediening { grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; }
+  .bediening .knop { min-height: var(--raak); padding: 0 8px; gap: 6px; font-size: 16px; white-space: normal; line-height: 1.15; }
+  .knop { padding: 0 16px; }
+  .stip { width: 40px; height: 40px; margin-left: -20px; top: 12px; font-size: 14px; }
+  .stip::before { inset: 6px; }
+  .stip.actief::before { inset: 2px; }
+  .paneel { overflow: visible; }
+  .start { padding: 16px; }
+  .start .logo { right: 16px; font-size: 11px; padding: 10px 12px; }
+  .start-kaart { padding: 24px; }
+  .lichtbak { padding: 88px 16px 16px; }
+}
